@@ -51,11 +51,8 @@ export const FibonacciSpiral: React.FC = () => {
 
       {/* Footer Info inside spiral box */}
       <div className="flex justify-between items-end text-[11px] font-mono tracking-widest text-zinc-400 uppercase pt-4 border-t border-white/5">
-        <span className="text-zinc-500">AVAILABLE FOR SELECT PROJECTS — 2026</span>
-        <div className="flex items-center gap-2 text-zinc-400">
-          <span>SCROLL</span>
-          <span className="w-px h-3 bg-zinc-400 animate-pulse inline-block" />
-        </div>
+        <span className="text-zinc-500">DISPONIBLE POUR VOS PROJETS</span>
+        
       </div>
     </div>
   );

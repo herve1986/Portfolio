@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { ManifestoSection } from './components/ManifestoSection';
+import { ManifestoSection } from './components/PhilosophySection';
 import { StackSection } from './components/StackSection';
 import { WorkSection } from './components/WorkSection';
 import { TrajectorySection } from './components/TrajectorySection';
