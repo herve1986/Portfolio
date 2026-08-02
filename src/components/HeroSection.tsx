@@ -17,11 +17,11 @@ export const HeroSection: React.FC = () => {
         <div className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8 min-w-0">
           <div className="space-y-1 select-none min-w-0">
             {/* BACKEND (Solid White) */}
-            <h1 className="font-syne font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-[72px] xl:text-[92px] 2xl:text-[108px] leading-[0.95] tracking-tight text-white uppercase break-normal">
+            <h1 className="font-syne font-extrabold text-4xl sm:text-7xl md:text-8xl lg:text-[72px] xl:text-[92px] 2xl:text-[108px] leading-[0.95] tracking-tight text-white uppercase break-normal">
               BACKEND
             </h1>
             {/* DEVELOPER (Outlined Text) */}
-            <h1 className="font-syne font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-[72px] xl:text-[92px] 2xl:text-[108px] leading-[0.95] tracking-tight text-stroke-white uppercase break-normal">
+            <h1 className="font-syne font-extrabold text-4xl sm:text-7xl md:text-8xl lg:text-[72px] xl:text-[92px] 2xl:text-[108px] leading-[0.95] tracking-tight text-stroke-white uppercase break-normal">
               DEVELOPER
             </h1>
           </div>
