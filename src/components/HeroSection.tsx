@@ -6,9 +6,9 @@ export const HeroSection: React.FC = () => {
     <section className="relative min-h-[calc(100vh-80px)] pt-28 pb-12 flex flex-col justify-between border-b border-white/10 px-6 sm:px-10 max-w-[1400px] mx-auto">
       {/* Top Subtitle Row */}
       <div className="flex items-center gap-4 text-xs sm:text-sm font-mono tracking-widest text-zinc-400 uppercase mb-8 lg:mb-10">
-        <span className="text-zinc-300 font-medium">BACKEND ENGINEER</span>
+        <span className="text-zinc-300 font-medium">VANDENDRISSE Hervé</span>
         <span className="h-px bg-zinc-700 w-12 sm:w-20 inline-block" />
-        <span className="text-zinc-400">PARIS, FR</span>
+    <span className="text-zinc-400">BACKEND DEVELOPER</span>
       </div>
 
       {/* Main Split Grid (Hero Headline Left, Fibonacci Right) */}
@@ -20,9 +20,9 @@ export const HeroSection: React.FC = () => {
             <h1 className="font-syne font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-[72px] xl:text-[92px] 2xl:text-[108px] leading-[0.95] tracking-tight text-white uppercase break-normal">
               BACKEND
             </h1>
-            {/* ENGINEER (Outlined Text) */}
+            {/* DEVELOPER (Outlined Text) */}
             <h1 className="font-syne font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-[72px] xl:text-[92px] 2xl:text-[108px] leading-[0.95] tracking-tight text-stroke-white uppercase break-normal">
-              ENGINEER
+              DEVELOPER
             </h1>
           </div>
 
