@@ -19,7 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     { id: 'about', label: 'A PROPOS', num: '01' },
     { id: 'technology', label: 'TECHNOLOGIES', num: '02' },
     { id: 'projects', label: 'PROJETS', num: '03' },
-    { id: 'path', label: 'PATH', num: '04' },
+    { id: 'path', label: 'PARCOURS', num: '04' },
     { id: 'contact', label: 'CONTACT', num: '05' },
   ];
 
@@ -44,9 +44,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center gap-2.5 group cursor-pointer text-left focus:outline-none"
         >
-          <span className="w-2 h-2 rounded-full bg-white group-hover:scale-125 transition-transform duration-300" />
           <span className="font-syne font-extrabold text-2xl tracking-widest text-white uppercase group-hover:opacity-90">
-            ORBIT<span className="text-white">.</span>
+            <span className="text-white">HV.Dev</span>
           </span>
         </button>
 
@@ -68,12 +67,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             );
           })}
         </nav>
-
-        {/* Mobile menu trigger */}
-        <div className="flex md:hidden items-center gap-2 font-mono text-xs text-zinc-400">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span>PARIS, FR</span>
-        </div>
       </div>
     </header>
   );

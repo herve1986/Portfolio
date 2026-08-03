@@ -3,25 +3,25 @@ import React from 'react';
 export const TrajectorySection: React.FC = () => {
   const pathItems = [
     {
-      period: '2023 — NOW',
-      role: 'Principal Backend Engineer',
-      company: 'RATIO LABS',
+      period: '2025 — Maintenant',
+      role: 'Stage développeur Backend junior',
+      company: 'SWCS',
       description:
-        'Lead the platform team owning the transactional core and event backbone for a fintech serving 5M users.',
+        'Développement d\'applications pour les besoins internes de l\'entreprise, en utilisant des technologies modernes et en suivant les meilleures pratiques de développement.',
     },
     {
-      period: '2020 — 2023',
-      role: 'Senior Backend Engineer',
-      company: 'SEQUENCE INC.',
+      period: '2024 — 2025',
+      role: 'Stage Développeur Backend junior',
+      company: 'Wall Industries',
       description:
-        'Rebuilt the monolith into event-driven services; cut p99 latency by 70% and infra cost by a third.',
+        'Développement d\'applications backend pour la gestion des données internes.',
     },
     {
-      period: '2018 — 2020',
-      role: 'Backend Engineer',
-      company: 'NEXUS DATA',
+      period: '2024 — Maintenant',
+      role: 'Etudiant comme developpeur',
+      company: 'Ifapme',
       description:
-        'Designed high-throughput data ingestion pipelines processing 2B+ daily events with 99.99% uptime.',
+        'Etudes en développement web backend, avec un accent sur les technologies modernes et les meilleures pratiques de développement.',
     },
   ];
 
@@ -30,7 +30,7 @@ export const TrajectorySection: React.FC = () => {
       {/* Section Header Line */}
       <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-20">
         <span className="text-zinc-500">[04]</span>
-        <span className="text-white font-semibold">TRAJECTORY</span>
+        <span className="text-white font-semibold">PARCOURS</span>
         <div className="flex-1 h-px bg-white/30 relative">
           <div className="absolute left-[75%] -top-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
         </div>

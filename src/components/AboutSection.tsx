@@ -25,7 +25,7 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10"
+      className="scroll-mt-24 mx-auto max-w-[1400px] px-6 py-24 sm:px-10"
     >
       {/* En-tête de la section */}
       <div className="mb-16 flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-zinc-400">

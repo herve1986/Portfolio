@@ -1,25 +1,49 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
-    name: 'Ada Lovelace',
-    email: 'ada@compute.org',
+    name: '',
+    email: '',
     message: '',
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!formData.name || !formData.email) return;
 
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+
+    try {
+      await emailjs.send(
+        'service_ie6470i',
+        'template_mrlc2ft',
+        {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        },
+        'QH7Z8VkOizuiuZY1r'
+      );
+
       setSubmitted(true);
-    }, 600);
+
+      setFormData({
+        name: '',
+        email: '',
+        message: '',
+      });
+
+    } catch (error) {
+      console.error('Erreur envoi mail :', error);
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -37,7 +61,7 @@ export const ContactSection: React.FC = () => {
         {/* Left Info & Social Links Column */}
         <div className="lg:col-span-5 space-y-12">
           <p className="text-zinc-300 text-xl sm:text-2xl font-grotesk font-light leading-snug max-w-md">
-            Have a system that needs to scale, or a backend that needs rescuing? Send a note — or reach me directly.
+            Un système à faire évoluer, une architecture backend à renforcer ou un projet à construire ? Écrivez-moi directement.
           </p>
 
           {/* Social Links List */}
@@ -66,15 +90,13 @@ export const ContactSection: React.FC = () => {
           {submitted ? (
             <div className="p-12 border border-white/15 bg-white/[0.02] space-y-4 text-center">
               <CheckCircle2 className="w-12 h-12 text-white mx-auto animate-bounce" />
-              <h4 className="font-syne text-2xl font-bold text-white">Message Dispatched</h4>
-              <p className="font-mono text-xs text-zinc-400">
-                INVARIANTS VERIFIED. EXPECT A RESPONSE WITHIN 24 HOURS.
-              </p>
+              <h4 className="font-grotesk text-2xl font-bold text-white">Message envoyé</h4>
+              
               <button
                 onClick={() => setSubmitted(false)}
                 className="mt-6 font-mono text-xs text-zinc-300 underline hover:text-white uppercase tracking-widest cursor-pointer"
               >
-                Send Another Message
+                Envoyer un autre message
               </button>
             </div>
           ) : (
@@ -82,13 +104,13 @@ export const ContactSection: React.FC = () => {
               {/* Field 01: NAME */}
               <div className="space-y-3 relative group">
                 <label className="block font-mono text-xs text-zinc-500 tracking-widest uppercase">
-                  01 / NAME
+                  01 / NOM
                 </label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Ada Lovelace"
+                  placeholder="John Doe"
                   required
                   className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-700 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors"
                 />
@@ -104,7 +126,7 @@ export const ContactSection: React.FC = () => {
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="ada@compute.org"
+                  placeholder="john.doe@example.com"
                   required
                   className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-700 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors"
                 />
@@ -119,7 +141,7 @@ export const ContactSection: React.FC = () => {
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell me about the system..."
+                  placeholder="Dites-moi en détail..."
                   className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-700 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors resize-none"
                 />
               </div>
@@ -131,7 +153,7 @@ export const ContactSection: React.FC = () => {
                   disabled={loading}
                   className="px-10 py-4 border border-white text-white font-mono text-xs tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-300 cursor-pointer disabled:opacity-50"
                 >
-                  {loading ? 'TRANSMITTING...' : 'SEND MESSAGE'}
+                  {loading ? 'ENVOIS...' : 'ENVOYER'}
                 </button>
               </div>
             </form>

@@ -9,11 +9,11 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('manifesto');
+  const [activeSection, setActiveSection] = useState<string>('about');
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['manifesto', 'stack', 'work', 'path', 'contact'];
+      const sections = ['about', 'technology', 'projects', 'path', 'contact'];
       const scrollPosition = window.scrollY + 250;
 
       for (const sectionId of sections) {
