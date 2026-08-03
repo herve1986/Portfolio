@@ -5,31 +5,31 @@ export const StackSection: React.FC = () => {
     {
       num: '01',
       title: 'LANGUAGES',
-      items: ['Go', 'Python', 'Rust', 'TypeScript', 'SQL'],
+      items: ['C#', 'PHP', 'Java'],
     },
     {
       num: '02',
-      title: 'DATA',
-      items: ['PostgreSQL', 'Redis', 'Kafka', 'ClickHouse', 'MongoDB'],
+      title: 'DATABASES',
+      items: ['PostgreSQL', 'Sql Server'],
     },
     {
       num: '03',
       title: 'INFRA',
-      items: ['Kubernetes', 'Docker', 'Terraform', 'AWS', 'gRPC'],
+      items: ['Docker', 'Azure'],
     },
     {
       num: '04',
-      title: 'PRACTICE',
-      items: ['Event-Driven', 'DDD', 'Observability', 'CI/CD', 'Load Testing'],
+      title: 'TOOLS',
+      items: ['Git', 'Postman', 'Swagger'],
     },
   ];
 
   return (
-    <section id="stack" className="py-24 border-b border-white/10 px-6 sm:px-10 max-w-[1400px] mx-auto">
+    <section id="technology" className="py-24 border-b border-white/10 px-6 sm:px-10 max-w-[1400px] mx-auto">
       {/* Section Header Line */}
       <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-16">
         <span className="text-zinc-500">[02]</span>
-        <span className="text-white font-semibold">THE STACK</span>
+        <span className="text-white font-semibold">TECHNOLOGIES</span>
         <div className="flex-1 h-px bg-white/10 relative">
           <div className="absolute left-[35%] -top-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
         </div>
@@ -55,7 +55,7 @@ export const StackSection: React.FC = () => {
               {cat.items.map((item) => (
                 <span
                   key={item}
-                  className="font-syne font-medium text-3xl sm:text-4xl text-zinc-100 hover:text-white transition-all cursor-default hover:translate-x-1 inline-block"
+                  className="pb-2 font-grotesk font-medium text-3xl sm:text-4xl text-zinc-100 hover:text-white transition-all cursor-default hover:translate-x-1 inline-block"
                 >
                   {item}
                 </span>

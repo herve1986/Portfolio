@@ -5,39 +5,39 @@ export const WorkSection: React.FC = () => {
   const projects = [
     {
       num: '001',
-      title: 'Helix Ledger',
-      subtitle: 'FINANCIAL CORE — 2025',
+      title: 'Hub',
+      subtitle: "PORTAIL D'ENTREPRISE — 2026",
       seed: 1,
       description:
-        'A double-entry ledger processing 40k transactions/sec with exactly-once semantics and sub-millisecond p99 reads.',
-      tech: ['GO', 'POSTGRESQL', 'KAFKA'],
+        "Portail d'entreprise pour la gestion des applications.",
+      tech: ['C#', 'REACT', 'SQL SERVER'],
     },
     {
       num: '002',
-      title: 'Spiral Mesh',
-      subtitle: 'SERVICE PLATFORM — 2024',
+      title: 'Picsou',
+      subtitle: 'APPLICATION DE GESTION DES NOTES DE FRAIS — 2026',
       seed: 2,
       description:
-        'Internal service mesh and gateway unifying 60+ microservices with automatic retries, tracing and circuit breaking.',
-      tech: ['RUST', 'GRPC', 'KUBERNETES'],
+        'Application de gestion des notes de frais poiur les déplacements professionnels.',
+      tech: ['C#', 'REACT', 'SQL SERVER'],
     },
     {
       num: '003',
-      title: 'Chronos Queue',
-      subtitle: 'DISTRIBUTED ENGINE — 2023',
+      title: 'Warhammer Proxy Tactical',
+      subtitle: 'APPLICATION DE GESTION DES FICHIERS D/IMPRESSION 3D — 2026',
       seed: 3,
       description:
-        'Distributed task engine with priority queuing, dead-letter routing, and real-time execution guarantees.',
-      tech: ['PYTHON', 'REDIS', 'DOCKER'],
+        'Application de gestions des fichiers d/impression 3D pour les figurines des jeux Warhammer.',
+      tech: ['C#', 'REACT', 'DOCKER', 'POSTGRESQL'],
     },
   ];
 
   return (
-    <section id="work" className="py-24 border-b border-white/10 px-6 sm:px-10 max-w-[1400px] mx-auto">
+    <section id="projects" className="py-24 border-b border-white/10 px-6 sm:px-10 max-w-[1400px] mx-auto">
       {/* Section Header Line */}
       <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-20">
         <span className="text-zinc-500">[03]</span>
-        <span className="text-white font-semibold">SELECTED WORK</span>
+        <span className="text-white font-semibold">PROJETS</span>
         <div className="flex-1 h-px bg-white/10 relative">
           <div className="absolute left-[12%] -top-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
         </div>
