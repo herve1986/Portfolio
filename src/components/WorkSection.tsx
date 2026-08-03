@@ -1,5 +1,5 @@
 import React from 'react';
-import { ProjectCanvas } from './ProjectCanvas';
+import { ProjectCarousel } from './ProjectCarousel';
 
 export const WorkSection: React.FC = () => {
   const projects = [
@@ -11,6 +11,7 @@ export const WorkSection: React.FC = () => {
       description:
         "Portail d'entreprise pour la gestion des applications.",
       tech: ['C#', 'REACT', 'SQL SERVER'],
+      images: []
     },
     {
       num: '002',
@@ -20,6 +21,7 @@ export const WorkSection: React.FC = () => {
       description:
         'Application de gestion des notes de frais poiur les déplacements professionnels.',
       tech: ['C#', 'REACT', 'SQL SERVER'],
+      images: []
     },
     {
       num: '003',
@@ -29,6 +31,11 @@ export const WorkSection: React.FC = () => {
       description:
         'Application de gestions des fichiers d/impression 3D pour les figurines des jeux Warhammer.',
       tech: ['C#', 'REACT', 'DOCKER', 'POSTGRESQL'],
+      images: [
+        'images/ProxyTactical1.png',
+        'images/ProxyTactical2.png',
+        'images/ProxyTactical3.png',
+      ]
     },
   ];
 
@@ -64,8 +71,8 @@ export const WorkSection: React.FC = () => {
             </div>
 
             {/* Center Canvas Column */}
-            <div className="lg:col-span-4 w-full">
-              <ProjectCanvas seed={project.seed} title={project.title} />
+            <div className="lg:col-span-4 w-full ">
+              <ProjectCarousel images={project.images} />
             </div>
 
             {/* Right Details Column */}
