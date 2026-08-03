@@ -67,9 +67,8 @@ export const ContactSection: React.FC = () => {
           {/* Social Links List */}
           <div className="border-t border-b border-white/10 divide-y divide-white/10">
             {[
-              { label: 'GitHub', href: 'https://github.com' },
-              { label: 'LinkedIn', href: 'https://linkedin.com' },
-              { label: 'Email', href: 'mailto:aurelien.fibonacci@orbit.dev' },
+              { label: 'GitHub', href: 'https://github.com/herve1986/' },
+              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hervé-vandendrisse-753603291/' },
             ].map((link) => (
               <a
                 key={link.label}
@@ -126,7 +125,7 @@ export const ContactSection: React.FC = () => {
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="john.doe@example.com"
+                  placeholder="Votre_Email@example.com"
                   required
                   className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-700 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors"
                 />
