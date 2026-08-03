@@ -25,7 +25,7 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="mx-auto max-w-[1400px] border-b border-white/10 px-6 py-24 sm:px-10"
+      className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10"
     >
       {/* En-tête de la section */}
       <div className="mb-16 flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-zinc-400">
@@ -35,8 +35,8 @@ export const AboutSection: React.FC = () => {
           À propos
         </span>
 
-        <div className="relative h-px flex-1 bg-white/10">
-          <div className="absolute -top-1 left-8 h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
+        <div className="relative h-px flex-1 bg-white/30">
+          <div className="absolute -top-1 left-[0%] h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
         </div>
       </div>
 

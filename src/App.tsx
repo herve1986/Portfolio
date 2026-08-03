@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
-import { StackSection } from './components/StackSection';
+import { StackSection } from './components/TechnologySection';
 import { WorkSection } from './components/WorkSection';
 import { TrajectorySection } from './components/TrajectorySection';
 import { ContactSection } from './components/ContactSection';

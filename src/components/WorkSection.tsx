@@ -40,13 +40,13 @@ export const WorkSection: React.FC = () => {
   ];
 
   return (
-    <section id="projects" className="py-24 border-b border-white/10 px-6 sm:px-10 max-w-[1400px] mx-auto">
+    <section id="projects" className="py-24  px-6 sm:px-10 max-w-[1400px] mx-auto">
       {/* Section Header Line */}
       <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-20">
         <span className="text-zinc-500">[03]</span>
         <span className="text-white font-semibold">PROJETS</span>
-        <div className="flex-1 h-px bg-white/10 relative">
-          <div className="absolute left-[12%] -top-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
+        <div className="flex-1 h-px bg-white/30 relative">
+          <div className="absolute left-[50%] -top-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
         </div>
       </div>
 
@@ -55,7 +55,7 @@ export const WorkSection: React.FC = () => {
         {projects.map((project) => (
           <div
             key={project.num}
-            className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-white/5 pb-20 last:border-0"
+            className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-20 last:border-0 border-b border-transparent relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gradient-to-r after:from-transparent after:via-white/30 after:to-transparent"
           >
             {/* Left Info Column */}
             <div className="lg:col-span-5 flex items-start gap-6">

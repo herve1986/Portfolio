@@ -3,7 +3,7 @@ import { FibonacciSpiral } from './FibonacciSpiral';
 
 export const HeroSection: React.FC = () => {
   return (
-    <section className="relative min-h-[calc(100vh-80px)] max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 pb-12 border-b border-white/10 flex flex-col">
+    <section className="relative min-h-[calc(100vh-80px)] max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 pb-12 flex flex-col">
 
       {/* Top Subtitle */}
       <div className="flex items-center gap-4 mb-12 text-xs sm:text-sm font-mono tracking-widest uppercase text-zinc-400">

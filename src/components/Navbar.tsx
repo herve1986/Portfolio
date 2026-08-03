@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   }, []);
 
   const navItems = [
-  { id: 'about', label: 'A PROPOS', num: '01' },
+    { id: 'about', label: 'A PROPOS', num: '01' },
     { id: 'technology', label: 'TECHNOLOGIES', num: '02' },
     { id: 'projects', label: 'PROJETS', num: '03' },
     { id: 'path', label: 'PATH', num: '04' },
