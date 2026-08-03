@@ -3,7 +3,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { StackSection } from './components/TechnologySection';
-import { WorkSection } from './components/WorkSection';
+import { WorkSection } from './components/ProjectsSection';
 import { TrajectorySection } from './components/TrajectorySection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';

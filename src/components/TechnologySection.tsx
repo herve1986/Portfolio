@@ -14,12 +14,12 @@ export const StackSection: React.FC = () => {
     },
     {
       num: '03',
-      title: 'INFRA',
+      title: 'INFRASTRUCTURE',
       items: ['Docker', 'Azure'],
     },
     {
       num: '04',
-      title: 'TOOLS',
+      title: 'OUTILS',
       items: ['Git', 'Postman', 'Swagger'],
     },
   ];
@@ -36,13 +36,11 @@ export const StackSection: React.FC = () => {
       </div>
 
       {/* 2x2 Bordered Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 border border-white/10 divide-y md:divide-y-0 md:divide-x border-collapse">
+      <div className="grid grid-cols-1 md:grid-cols-2 border border-white/10 divide-y divide-white/10 md:divide-y-0 md:divide-x">
         {categories.map((cat, idx) => (
           <div
             key={cat.num}
-            className={`p-8 sm:p-12 bg-white/[0.01] hover:bg-white/[0.03] transition-colors duration-300 ${
-              idx >= 2 ? 'border-t border-white/10' : ''
-            }`}
+            className="p-8 sm:p-12 bg-white/[0.01] hover:bg-white/[0.05] transition-colors duration-300"
           >
             {/* Box Header */}
             <div className="flex items-center gap-3 font-mono text-xs tracking-widest text-zinc-500 uppercase mb-10">

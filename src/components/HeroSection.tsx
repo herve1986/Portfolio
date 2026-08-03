@@ -1,5 +1,5 @@
 import React from 'react';
-import { FibonacciSpiral } from './FibonacciSpiral';
+import { FibonacciSpiral } from './Square';
 
 export const HeroSection: React.FC = () => {
   return (
