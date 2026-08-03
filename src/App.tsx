@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { ManifestoSection } from './components/PhilosophySection';
+import { AboutSection } from './components/AboutSection';
 import { StackSection } from './components/StackSection';
 import { WorkSection } from './components/WorkSection';
 import { TrajectorySection } from './components/TrajectorySection';
@@ -42,7 +42,7 @@ export default function App() {
 
       <main className="relative z-10">
         <HeroSection />
-        <ManifestoSection />
+        <AboutSection />
         <StackSection />
         <WorkSection />
         <TrajectorySection />
