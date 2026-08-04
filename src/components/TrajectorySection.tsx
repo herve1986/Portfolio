@@ -31,9 +31,7 @@ export const TrajectorySection: React.FC = () => {
       <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-20">
         <span className="text-zinc-500">[04]</span>
         <span className="text-white font-semibold">PARCOURS</span>
-        <div className="flex-1 h-px bg-white/30 relative">
-          <div className="absolute left-[75%] -top-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
-        </div>
+        <div className="flex-1 h-px bg-white/30 relative"></div>
       </div>
 
       {/* Timeline List */}
@@ -48,7 +46,7 @@ export const TrajectorySection: React.FC = () => {
             {/* Center Node Line Column */}
             <div className="hidden md:flex md:col-span-1 justify-center relative self-stretch">
               {/* Vertical line connecting nodes */}
-              <div className="w-px bg-white/10 h-full absolute top-0 bottom-0" />
+              <div className="w-px bg-white/15 h-full absolute top-0 bottom-0" />
               {/* Node bullet */}
               <div className="w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)] z-10 mt-3 group-hover:scale-125 transition-transform" />
             </div>

@@ -52,9 +52,7 @@ export const ContactSection: React.FC = () => {
       <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-20">
         <span className="text-zinc-500">[05]</span>
         <span className="text-white font-semibold">CONTACT</span>
-        <div className="flex-1 h-px bg-white/30 relative">
-          <div className="absolute left-[100%] -top-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
-        </div>
+        <div className="flex-1 h-px bg-white/30 relative"></div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -102,7 +100,7 @@ export const ContactSection: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-10">
               {/* Field 01: NAME */}
               <div className="space-y-3 relative group">
-                <label className="block font-mono text-xs text-zinc-500 tracking-widest uppercase">
+                <label className="block font-mono text-xs text-zinc-400 tracking-widest uppercase">
                   01 / NOM
                 </label>
                 <input
@@ -111,14 +109,13 @@ export const ContactSection: React.FC = () => {
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="John Doe"
                   required
-                  className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-700 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors"
+                  className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-600 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors"
                 />
-                <div className="absolute right-0 bottom-4 w-2 h-2 rounded-full bg-white opacity-0 group-focus-within:opacity-100 transition-opacity" />
               </div>
 
               {/* Field 02: EMAIL */}
               <div className="space-y-3 relative group">
-                <label className="block font-mono text-xs text-zinc-500 tracking-widest uppercase">
+                <label className="block font-mono text-xs text-zinc-400 tracking-widest uppercase">
                   02 / EMAIL
                 </label>
                 <input
@@ -127,13 +124,13 @@ export const ContactSection: React.FC = () => {
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="Votre_Email@example.com"
                   required
-                  className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-700 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors"
+                  className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-600 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors"
                 />
               </div>
 
               {/* Field 03: MESSAGE */}
               <div className="space-y-3 relative group">
-                <label className="block font-mono text-xs text-zinc-500 tracking-widest uppercase">
+                <label className="block font-mono text-xs text-zinc-400 tracking-widest uppercase">
                   03 / MESSAGE
                 </label>
                 <textarea
@@ -141,7 +138,7 @@ export const ContactSection: React.FC = () => {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Dites-moi en détail..."
-                  className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-700 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors resize-none"
+                  className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-600 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors resize-none"
                 />
               </div>
 

@@ -45,9 +45,7 @@ export const WorkSection: React.FC = () => {
       <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-20">
         <span className="text-zinc-500">[03]</span>
         <span className="text-white font-semibold">PROJETS</span>
-        <div className="flex-1 h-px bg-white/30 relative">
-          <div className="absolute left-[50%] -top-1 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
-        </div>
+        <div className="flex-1 h-px bg-white/30 relative"></div>
       </div>
 
       {/* Projects List */}
@@ -70,7 +68,7 @@ export const WorkSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Center Canvas Column */}
+            {/* Images column */}
             <div className="lg:col-span-4 w-full ">
               <ProjectCarousel images={project.images} />
             </div>

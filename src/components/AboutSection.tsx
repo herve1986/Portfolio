@@ -36,7 +36,6 @@ export const AboutSection: React.FC = () => {
         </span>
 
         <div className="relative h-px flex-1 bg-white/30">
-          <div className="absolute -top-1 left-[0%] h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
         </div>
       </div>
 
@@ -57,7 +56,7 @@ export const AboutSection: React.FC = () => {
           {aboutPoints.map((item) => (
             <article
               key={item.num}
-              className="group relative border-b border-white/5 pb-12 transition-all duration-300 hover:border-white/20"
+              className="group relative border-b border-white/10 pb-12 transition-all duration-300 hover:border-white/40"
             >
               <div className="flex items-start justify-between gap-6">
                 <div className="flex items-baseline gap-6 sm:gap-10">
@@ -75,13 +74,6 @@ export const AboutSection: React.FC = () => {
                     </p>
                   </div>
                 </div>
-
-                {item.activeDot && (
-                  <div
-                    aria-hidden="true"
-                    className="mt-3 h-2.5 w-2.5 shrink-0 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)]"
-                  />
-                )}
               </div>
             </article>
           ))}
