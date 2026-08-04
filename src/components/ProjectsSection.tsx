@@ -53,7 +53,7 @@ export const WorkSection: React.FC = () => {
         {projects.map((project) => (
           <div
             key={project.num}
-            className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-20 last:border-0 border-b border-transparent relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gradient-to-r after:from-transparent after:via-white/30 after:to-transparent"
+            className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-20 last:border-0 border-b border-transparent relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gradient-to-r after:from-transparent after:via-white/30 after:to-transparent last:after:hidden"
           >
             {/* Left Info Column */}
             <div className="lg:col-span-5 flex items-start gap-6">

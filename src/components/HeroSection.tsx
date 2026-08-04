@@ -6,7 +6,7 @@ export const HeroSection: React.FC = () => {
     <section className="relative min-h-[calc(100vh-80px)] max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 pb-12 flex flex-col">
 
       {/* Top Subtitle */}
-      <div className="flex items-center gap-4  mt-8 text-sm sm:text-base font-mono tracking-widest uppercase text-zinc-400">
+      <div className="flex items-center gap-4 mb-3 mt-8 text-sm sm:text-base font-mono tracking-widest uppercase text-zinc-400">
         <span className="font-medium text-zinc-300">
           VANDENDRISSE Hervé
         </span>
