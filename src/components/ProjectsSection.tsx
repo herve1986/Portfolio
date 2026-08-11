@@ -32,10 +32,10 @@ export const WorkSection: React.FC = () => {
     {
       num: '003',
       title: 'Warhammer Proxy Tactical',
-      subtitle: 'APPLICATION DE GESTION DES FICHIERS D/IMPRESSION 3D — 2026',
+      subtitle: "APPLICATION DE GESTION DES FICHIERS D'IMPRESSION 3D — 2026",
       seed: 3,
       description:
-        'Application de gestions des fichiers d/impression 3D pour les figurines des jeux Warhammer.',
+        "Application de gestions des fichiers d'impression 3D pour les figurines des jeux Warhammer.",
       tech: ['C#', 'REACT', 'DOCKER', 'POSTGRESQL'],
       images: [
         'images/ProxyTactical1.png',
