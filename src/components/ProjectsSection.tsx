@@ -11,7 +11,13 @@ export const WorkSection: React.FC = () => {
       description:
         "Portail d'entreprise pour la gestion des applications.",
       tech: ['C#', 'REACT', 'SQL SERVER'],
-      images: []
+      images: [
+        'images/Hub1.png',
+        'images/Hub2.png',
+        'images/Hub3.png',
+        'images/Hub4.png',
+        
+      ]
     },
     {
       num: '002',
