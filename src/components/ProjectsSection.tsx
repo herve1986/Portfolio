@@ -16,7 +16,7 @@ export const WorkSection: React.FC = () => {
         'images/Hub2.png',
         'images/Hub3.png',
         'images/Hub4.png',
-        
+        'images/Hub5.png',
       ]
     },
     {
