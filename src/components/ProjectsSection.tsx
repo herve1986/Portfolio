@@ -27,7 +27,13 @@ export const WorkSection: React.FC = () => {
       description:
         'Application de gestion des notes de frais poiur les déplacements professionnels.',
       tech: ['C#', 'REACT', 'SQL SERVER'],
-      images: []
+      images: [
+        'images/Picsou1.png',
+        'images/Picsou2.png',
+        'images/Picsou3.png',
+        'images/Picsou4.png',
+        'images/Picsou5.png',
+      ]
     },
     {
       num: '003',
