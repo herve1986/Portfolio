@@ -21,18 +21,18 @@ export const WorkSection: React.FC = () => {
     },
     {
       num: '002',
-      title: 'Picsou',
+      title: 'Note de frais',
       subtitle: 'APPLICATION DE GESTION DES NOTES DE FRAIS — 2026',
       seed: 2,
       description:
-        'Application de gestion des notes de frais poiur les déplacements professionnels.',
+        'Application de gestion des notes de frais pour les déplacements professionnels.',
       tech: ['C#', 'REACT', 'SQL SERVER'],
       images: [
-        'images/Picsou1.png',
-        'images/Picsou2.png',
-        'images/Picsou3.png',
-        'images/Picsou4.png',
-        'images/Picsou5.png',
+        'images/NoteDeFrais1.png',
+        'images/NoteDeFrais2.png',
+        'images/NoteDeFrais3.png',
+        'images/NoteDeFrais4.png',
+        'images/NoteDeFrais5.png',
       ]
     },
     {
