@@ -3,21 +3,21 @@ import React from 'react';
 export const TrajectorySection: React.FC = () => {
   const pathItems = [
     {
-      period: '2025 — Maintenant',
-      role: 'Stage développeur Backend junior',
+      period: '2025 — Aujourd’hui',
+      role: 'Stage développeur backend junior',
       company: 'SWCS',
       description:
         'Développement d\'applications pour les besoins internes de l\'entreprise, en utilisant des technologies modernes et en suivant les meilleures pratiques de développement.',
     },
     {
       period: '2024 — 2025',
-      role: 'Stage Développeur Backend junior',
+      role: 'Stage développeur backend junior',
       company: 'Wall Industries',
       description:
         'Développement d\'applications backend pour la gestion des données internes.',
     },
     {
-      period: '2024 — Maintenant',
+      period: '2024 — Aujourd’hui',
       role: 'Etudiant comme developpeur',
       company: 'Ifapme',
       description:
