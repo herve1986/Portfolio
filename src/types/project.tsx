@@ -22,9 +22,18 @@ export type SchemaTable = {
   fields: SchemaField[];
 };
 
+export type SchemaRelation = {
+  fromTable: string;
+  fromField: string;
+  toTable: string;
+  toField: string;
+  type: 'one-to-many' | 'one-to-one' | 'many-to-many';
+};
+
 export type PlaygroundData = {
   endpoints: Endpoint[];
   schema: SchemaTable[];
+  relations?: SchemaRelation[];
 };
 
 export type Project = {

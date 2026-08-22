@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
 import { Circle, Play } from 'lucide-react';
+
 import type { PlaygroundData } from '../types/project';
 import type { Expense } from '../data/mocks/mockNoteDeFrais';
+
 import { EndpointList } from './playground/EndpointList';
 import { ResponseConsole } from './playground/ResponseConsole';
 import type { ConsoleResponse } from './playground/ResponseConsole';
 import { SchemaPanel } from './playground/SchemaPanel';
+
 import { HubPostForm } from './playground/forms/HubPostForm';
 import { HubGetForm } from './playground/forms/HubGetForm';
 import { ExpensePutForm } from './playground/forms/ExpensePutForm';
+
 import { useHubPlayground } from './hooks/useHubPlayground';
 import { useExpensePlayground } from './hooks/useExpensePlayground';
 import { useProxyTacticalPlayground } from './hooks/useProxyTacticalPlayground';
@@ -43,7 +47,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   const [expenseStatut, setExpenseStatut] = useState<Expense['statut']>('En attente');
 
   // PROXY TACTICAL
-  const { getArmies } = useProxyTacticalPlayground();
+  const { getArmies, getUniverses } = useProxyTacticalPlayground();
 
   // CONSOLE
   const [consoleResponse, setConsoleResponse] = useState<ConsoleResponse | null>(null);
@@ -59,10 +63,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.method === 'POST' &&
       selectedEndpoint.path === '/api/hub/applications'
     ) {
-      setConsoleResponse(
-        createApplication(nom, categorie)
-      );
-
+      setConsoleResponse(createApplication(nom, categorie));
       return;
     }
 
@@ -71,10 +72,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.method === 'GET' &&
       selectedEndpoint.path === '/api/hub/{applicationId}'
     ) {
-      setConsoleResponse(
-        getApplicationById(applicationId)
-      );
-
+      setConsoleResponse(getApplicationById(applicationId));
       return;
     }
 
@@ -83,10 +81,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.method === 'GET' &&
       selectedEndpoint.path === '/api/expenses'
     ) {
-      setConsoleResponse(
-        getExpenses()
-      );
-
+      setConsoleResponse(getExpenses());
       return;
     }
 
@@ -113,10 +108,16 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.method === 'GET' &&
       selectedEndpoint.path === '/api/Armies'
     ) {
-      setConsoleResponse(
-        await getArmies()
-      );
+      setConsoleResponse(await getArmies());
+      return;
+    }
 
+    // PROXY TACTICAL - GET UNIVERSES
+    if (
+      selectedEndpoint.method === 'GET' &&
+      selectedEndpoint.path === '/api/Universes'
+    ) {
+      setConsoleResponse(await getUniverses());
       return;
     }
 
@@ -139,10 +140,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.path === '/api/hub/{applicationId}' &&
       applicationId
     ) {
-      return selectedEndpoint.path.replace(
-        '{applicationId}',
-        applicationId
-      );
+      return selectedEndpoint.path.replace('{applicationId}', applicationId);
     }
 
     // NOTE DE FRAIS
@@ -151,10 +149,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.path === '/api/expenses/{expenseId}' &&
       expenseId
     ) {
-      return selectedEndpoint.path.replace(
-        '{expenseId}',
-        expenseId
-      );
+      return selectedEndpoint.path.replace('{expenseId}', expenseId);
     }
 
     return selectedEndpoint.path;
@@ -247,7 +242,21 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
                 </p>
 
                 <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
-                  Cette requête récupère la liste des armées depuis l'API Proxy Tactical.
+                  Cette requête récupère les armées Warhammer 40,000 depuis l&apos;API Proxy Tactical.
+                </p>
+              </div>
+            )}
+
+          {/* PROXY TACTICAL GET UNIVERSES */}
+          {selectedEndpoint.method === 'GET' &&
+            selectedEndpoint.path === '/api/Universes' && (
+              <div className="mt-7">
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
+                  Aucun paramètre requis
+                </p>
+
+                <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
+                  Cette requête récupère la liste des univers depuis l&apos;API Proxy Tactical.
                 </p>
               </div>
             )}
@@ -272,7 +281,10 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       </div>
 
       {/* SCHEMA */}
-      <SchemaPanel schema={playground.schema} />
+      <SchemaPanel
+        schema={playground.schema}
+        relations={playground.relations}
+      />
     </div>
   );
 };

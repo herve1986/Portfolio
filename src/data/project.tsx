@@ -21,7 +21,6 @@ export const projects: Project[] = [
           method: 'POST',
           path: '/api/hub/applications',
           label: 'Ajouter une nouvelle application',
-
           body: [
             {
               name: 'nom',
@@ -35,7 +34,6 @@ export const projects: Project[] = [
             },
           ],
         },
-
         {
           method: 'GET',
           path: '/api/hub/{applicationId}',
@@ -71,87 +69,87 @@ export const projects: Project[] = [
   },
 
   {
-  num: '002',
-  title: 'Note de frais',
-  subtitle: 'APPLICATION DE GESTION DES NOTES DE FRAIS — 2026',
-  seed: 2,
-  description:
-    'Application de gestion des notes de frais pour les déplacements professionnels.',
-  tech: ['C#', 'REACT', 'SQL SERVER'],
+    num: '002',
+    title: 'Note de frais',
+    subtitle: 'APPLICATION DE GESTION DES NOTES DE FRAIS — 2026',
+    seed: 2,
+    description:
+      'Application de gestion des notes de frais pour les déplacements professionnels.',
+    tech: ['C#', 'REACT', 'SQL SERVER'],
 
-  images: [
-    'images/NoteDeFrais1.png',
-    'images/NoteDeFrais2.png',
-    'images/NoteDeFrais3.png',
-    'images/NoteDeFrais4.png',
-    'images/NoteDeFrais5.png',
-  ],
-
-  playground: {
-    endpoints: [
-      {
-        method: 'GET',
-        path: '/api/expenses',
-        label: 'Récupérer les notes de frais',
-      },
-      {
-        method: 'PUT',
-        path: '/api/expenses/{expenseId}',
-        label: 'Mettre à jour une note de frais',
-
-        body: [
-          {
-            name: 'libelle',
-            type: 'string',
-            required: true,
-          },
-          {
-            name: 'montant',
-            type: 'number',
-            required: true,
-          },
-          {
-            name: 'categorie',
-            type: 'enum',
-            required: true,
-          },
-          {
-            name: 'statut',
-            type: 'enum',
-            required: true,
-          },
-        ],
-      },
+    images: [
+      'images/NoteDeFrais1.png',
+      'images/NoteDeFrais2.png',
+      'images/NoteDeFrais3.png',
+      'images/NoteDeFrais4.png',
+      'images/NoteDeFrais5.png',
     ],
 
-    schema: [
-      {
-        name: 'NOTES_DE_FRAIS',
-        fields: [
-          {
-            name: 'id',
-            type: 'int',
-            primary: true,
-          },
-          {
-            name: 'libelle',
-            type: 'varchar',
-          },
-          {
-            name: 'montant',
-            type: 'decimal',
-          },
-          {
-            name: 'categorie',
-            type: 'enum',
-          },
-          {
-            name: 'statut',
-            type: 'enum',
-          },
-        ],
-      },
-    ],},
+    playground: {
+      endpoints: [
+        {
+          method: 'GET',
+          path: '/api/expenses',
+          label: 'Récupérer les notes de frais',
+        },
+        {
+          method: 'PUT',
+          path: '/api/expenses/{expenseId}',
+          label: 'Mettre à jour une note de frais',
+          body: [
+            {
+              name: 'libelle',
+              type: 'string',
+              required: true,
+            },
+            {
+              name: 'montant',
+              type: 'number',
+              required: true,
+            },
+            {
+              name: 'categorie',
+              type: 'enum',
+              required: true,
+            },
+            {
+              name: 'statut',
+              type: 'enum',
+              required: true,
+            },
+          ],
+        },
+      ],
+
+      schema: [
+        {
+          name: 'NOTES_DE_FRAIS',
+          fields: [
+            {
+              name: 'id',
+              type: 'int',
+              primary: true,
+            },
+            {
+              name: 'libelle',
+              type: 'varchar',
+            },
+            {
+              name: 'montant',
+              type: 'decimal',
+            },
+            {
+              name: 'categorie',
+              type: 'enum',
+            },
+            {
+              name: 'statut',
+              type: 'enum',
+            },
+          ],
+        },
+      ],
+    },
   },
 
   {
@@ -159,7 +157,8 @@ export const projects: Project[] = [
     title: 'Warhammer Proxy Tactical',
     subtitle: "APPLICATION DE GESTION DES FICHIERS D'IMPRESSION 3D — 2026",
     seed: 3,
-    description: "Application de gestion des fichiers d'impression 3D pour les figurines des jeux Warhammer.",
+    description:
+      "Application de gestion des fichiers d'impression 3D pour les figurines des jeux Warhammer.",
     tech: ['C#', 'REACT', 'DOCKER', 'POSTGRESQL'],
 
     images: [
@@ -169,20 +168,71 @@ export const projects: Project[] = [
     ],
 
     playground: {
-    endpoints: [
-      {
-        method: 'GET',
-        path: '/api/Armies',
-        label: 'Récupérer les armées',
-      },
-      {
-        method: 'GET',
-        path: '/api/files/{fileId}',
-        label: 'Récupérer un fichier 3D par son id',
-      },
-    ],
+      endpoints: [
+        {
+          method: 'GET',
+          path: '/api/Armies',
+          label: 'Récupérer les armées de 40k',
+        },
+        {
+          method: 'GET',
+          path: '/api/Universes',
+          label: 'Récupérer les univers de jeux warhammer',
+        },
+      ],
 
-    schema: [],
+      schema: [
+        {
+          name: 'UNIVERSES',
+          fields: [
+            {
+              name: 'universeId',
+              type: 'uuid',
+              primary: true,
+            },
+            {
+              name: 'universeName',
+              type: 'varchar',
+            },
+          ],
+        },
+        {
+          name: 'ARMIES',
+          fields: [
+            {
+              name: 'armyId',
+              type: 'uuid',
+              primary: true,
+            },
+            {
+              name: 'name',
+              type: 'varchar',
+            },
+            {
+              name: 'description',
+              type: 'varchar',
+            },
+            {
+              name: 'faction',
+              type: 'int',
+            },
+            {
+              name: 'universeId',
+              type: 'uuid',
+            },
+          ],
+        },
+      ],
+
+      relations: [
+        {
+          fromTable: 'UNIVERSES',
+          fromField: 'universeId',
+          toTable: 'ARMIES',
+          toField: 'universeId',
+          type: 'one-to-many',
+        },
+      ],
     },
   },
 ];
