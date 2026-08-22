@@ -167,5 +167,22 @@ export const projects: Project[] = [
       'images/ProxyTactical2.png',
       'images/ProxyTactical3.png',
     ],
+
+    playground: {
+    endpoints: [
+      {
+        method: 'GET',
+        path: '/api/Armies',
+        label: 'Récupérer les armées',
+      },
+      {
+        method: 'GET',
+        path: '/api/files/{fileId}',
+        label: 'Récupérer un fichier 3D par son id',
+      },
+    ],
+
+    schema: [],
+    },
   },
 ];

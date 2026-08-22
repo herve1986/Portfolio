@@ -11,6 +11,7 @@ import { HubGetForm } from './playground/forms/HubGetForm';
 import { ExpensePutForm } from './playground/forms/ExpensePutForm';
 import { useHubPlayground } from './hooks/useHubPlayground';
 import { useExpensePlayground } from './hooks/useExpensePlayground';
+import { useProxyTacticalPlayground } from './hooks/useProxyTacticalPlayground';
 
 type ProjectDetailsProps = {
   title: string;
@@ -41,6 +42,9 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   const [expenseCategorie, setExpenseCategorie] = useState('');
   const [expenseStatut, setExpenseStatut] = useState<Expense['statut']>('En attente');
 
+  // PROXY TACTICAL
+  const { getArmies } = useProxyTacticalPlayground();
+
   // CONSOLE
   const [consoleResponse, setConsoleResponse] = useState<ConsoleResponse | null>(null);
 
@@ -49,7 +53,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
     setConsoleResponse(null);
   };
 
-  const handleRunRequest = () => {
+  const handleRunRequest = async () => {
     // HUB - POST
     if (
       selectedEndpoint.method === 'POST' &&
@@ -104,6 +108,18 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       return;
     }
 
+    // PROXY TACTICAL - GET ARMIES
+    if (
+      selectedEndpoint.method === 'GET' &&
+      selectedEndpoint.path === '/api/Armies'
+    ) {
+      setConsoleResponse(
+        await getArmies()
+      );
+
+      return;
+    }
+
     // FALLBACK
     setConsoleResponse({
       status: 400,
@@ -117,6 +133,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   };
 
   const getDisplayedPath = () => {
+    // HUB
     if (
       selectedEndpoint.method === 'GET' &&
       selectedEndpoint.path === '/api/hub/{applicationId}' &&
@@ -128,6 +145,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       );
     }
 
+    // NOTE DE FRAIS
     if (
       selectedEndpoint.method === 'PUT' &&
       selectedEndpoint.path === '/api/expenses/{expenseId}' &&
@@ -218,6 +236,20 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
                 onExpenseCategorieChange={setExpenseCategorie}
                 onExpenseStatutChange={setExpenseStatut}
               />
+            )}
+
+          {/* PROXY TACTICAL GET ARMIES */}
+          {selectedEndpoint.method === 'GET' &&
+            selectedEndpoint.path === '/api/Armies' && (
+              <div className="mt-7">
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
+                  Aucun paramètre requis
+                </p>
+
+                <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
+                  Cette requête récupère la liste des armées depuis l'API Proxy Tactical.
+                </p>
+              </div>
             )}
 
           {/* RUN */}

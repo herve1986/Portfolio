@@ -16,7 +16,7 @@ export const WorkSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10"
+      className="mx-auto max-w-[1400px] px-6 pt-24 pb-1 sm:px-10"
     >
       {/* Section Header */}
       <div className="mb-20 flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-zinc-400">
