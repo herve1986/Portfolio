@@ -4,19 +4,11 @@ export type EndpointField = {
   required?: boolean;
 };
 
-export type EndpointResponse = {
-  status: number;
-  time: string;
-  message?: string;
-  content: Record<string, unknown>;
-};
-
 export type Endpoint = {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE';
   path: string;
   label: string;
   body?: EndpointField[];
-  response: EndpointResponse;
 };
 
 export type SchemaField = {

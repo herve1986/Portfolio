@@ -5,8 +5,7 @@ export const projects: Project[] = [
     num: '001',
     title: 'Hub',
     subtitle: "PORTAIL D'ENTREPRISE — 2026",
-    description:
-      "Portail d'entreprise pour la gestion des applications.",
+    description: "Portail d'entreprise pour la gestion des applications.",
     tech: ['C#', 'REACT', 'SQL SERVER'],
 
     images: [
@@ -35,38 +34,12 @@ export const projects: Project[] = [
               required: true,
             },
           ],
-
-          response: {
-            status: 201,
-            time: '36ms',
-            message: 'Application créée avec succès.',
-            content: {
-              id: 12,
-              nom: 'Hermes',
-              description:
-                'Envois de messages en interne aux agents',
-              categorie: 'Communication',
-            },
-          },
         },
 
         {
           method: 'GET',
           path: '/api/hub/{applicationId}',
           label: 'Récupérer une application par son id',
-
-          response: {
-            status: 200,
-            time: '18ms',
-            message: 'Application récupérée avec succès.',
-            content: {
-              id: 12,
-              nom: 'Hermes',
-              description:
-                'Envois de messages en interne aux agents',
-              categorie: 'Communication',
-            },
-          },
         },
       ],
 
@@ -98,32 +71,95 @@ export const projects: Project[] = [
   },
 
   {
-    num: '002',
-    title: 'Note de frais',
-    subtitle:
-      'APPLICATION DE GESTION DES NOTES DE FRAIS — 2026',
-    seed: 2,
-    description:
-      'Application de gestion des notes de frais pour les déplacements professionnels.',
-    tech: ['C#', 'REACT', 'SQL SERVER'],
+  num: '002',
+  title: 'Note de frais',
+  subtitle: 'APPLICATION DE GESTION DES NOTES DE FRAIS — 2026',
+  seed: 2,
+  description:
+    'Application de gestion des notes de frais pour les déplacements professionnels.',
+  tech: ['C#', 'REACT', 'SQL SERVER'],
 
-    images: [
-      'images/NoteDeFrais1.png',
-      'images/NoteDeFrais2.png',
-      'images/NoteDeFrais3.png',
-      'images/NoteDeFrais4.png',
-      'images/NoteDeFrais5.png',
+  images: [
+    'images/NoteDeFrais1.png',
+    'images/NoteDeFrais2.png',
+    'images/NoteDeFrais3.png',
+    'images/NoteDeFrais4.png',
+    'images/NoteDeFrais5.png',
+  ],
+
+  playground: {
+    endpoints: [
+      {
+        method: 'GET',
+        path: '/api/expenses',
+        label: 'Récupérer les notes de frais',
+      },
+      {
+        method: 'PUT',
+        path: '/api/expenses/{expenseId}',
+        label: 'Mettre à jour une note de frais',
+
+        body: [
+          {
+            name: 'libelle',
+            type: 'string',
+            required: true,
+          },
+          {
+            name: 'montant',
+            type: 'number',
+            required: true,
+          },
+          {
+            name: 'categorie',
+            type: 'string',
+            required: true,
+          },
+          {
+            name: 'statut',
+            type: 'string',
+            required: true,
+          },
+        ],
+      },
     ],
+
+    schema: [
+      {
+        name: 'NOTES_DE_FRAIS',
+        fields: [
+          {
+            name: 'id',
+            type: 'int',
+            primary: true,
+          },
+          {
+            name: 'libelle',
+            type: 'varchar',
+          },
+          {
+            name: 'montant',
+            type: 'decimal',
+          },
+          {
+            name: 'categorie',
+            type: 'varchar',
+          },
+          {
+            name: 'statut',
+            type: 'varchar',
+          },
+        ],
+      },
+    ],},
   },
 
   {
     num: '003',
     title: 'Warhammer Proxy Tactical',
-    subtitle:
-      "APPLICATION DE GESTION DES FICHIERS D'IMPRESSION 3D — 2026",
+    subtitle: "APPLICATION DE GESTION DES FICHIERS D'IMPRESSION 3D — 2026",
     seed: 3,
-    description:
-      "Application de gestion des fichiers d'impression 3D pour les figurines des jeux Warhammer.",
+    description: "Application de gestion des fichiers d'impression 3D pour les figurines des jeux Warhammer.",
     tech: ['C#', 'REACT', 'DOCKER', 'POSTGRESQL'],
 
     images: [
