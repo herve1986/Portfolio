@@ -81,13 +81,15 @@ export const ExpensePutForm = ({
           Catégorie
         </label>
 
-        <input
-          type="text"
+         <select
           value={expenseCategorie}
           onChange={(e) => onExpenseCategorieChange(e.target.value)}
-          placeholder="Transport"
-          className="w-full border border-white/15 bg-white/[0.02] px-4 py-3 font-mono text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-white/40"
-        />
+          className="w-full border border-white/15 bg-black px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-white/40"
+        >
+          <option value="Voiture">Voiture</option>
+          <option value="Vélo">Vélo</option>
+          <option value="Transport en commun">Transport en commun</option>
+        </select>
       </div>
 
       <div>

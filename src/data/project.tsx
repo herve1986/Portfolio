@@ -112,12 +112,12 @@ export const projects: Project[] = [
           },
           {
             name: 'categorie',
-            type: 'string',
+            type: 'enum',
             required: true,
           },
           {
             name: 'statut',
-            type: 'string',
+            type: 'enum',
             required: true,
           },
         ],
@@ -143,11 +143,11 @@ export const projects: Project[] = [
           },
           {
             name: 'categorie',
-            type: 'varchar',
+            type: 'enum',
           },
           {
             name: 'statut',
-            type: 'varchar',
+            type: 'enum',
           },
         ],
       },
