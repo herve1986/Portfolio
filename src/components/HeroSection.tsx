@@ -1,5 +1,5 @@
 import React from 'react';
-import { FibonacciSpiral } from './Square';
+import { Square } from './Square';
 
 export const HeroSection: React.FC = () => {
   return (
@@ -40,7 +40,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Right Side */}
         <div className="w-full max-w-[350px] shrink-0 flex justify-center lg:justify-end">
-          <FibonacciSpiral />
+          <Square />
         </div>
 
       </div>
