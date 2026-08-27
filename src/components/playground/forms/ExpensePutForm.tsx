@@ -81,15 +81,30 @@ export const ExpensePutForm = ({
           Catégorie
         </label>
 
-         <select
-          value={expenseCategorie}
-          onChange={(e) => onExpenseCategorieChange(e.target.value)}
-          className="w-full border border-white/15 bg-black px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-white/40"
-        >
-          <option value="Voiture">Voiture</option>
-          <option value="Vélo">Vélo</option>
-          <option value="Transport en commun">Transport en commun</option>
-        </select>
+        <div className="relative">
+          <select
+            value={expenseCategorie}
+            onChange={(e) => onExpenseCategorieChange(e.target.value)}
+            className="w-full appearance-none border border-white/15 bg-white/[0.02] px-4 py-3 pr-10 font-mono text-sm text-white outline-none transition hover:border-white/25 focus:border-white/40 focus:ring-0"
+          >
+            <option value="" disabled className="bg-black text-zinc-500">
+              Sélectionner une catégorie
+            </option>
+            <option value="Voiture" className="bg-black text-white">
+              Voiture
+            </option>
+            <option value="Vélo" className="bg-black text-white">
+              Vélo
+            </option>
+            <option value="Transport en commun" className="bg-black text-white">
+              Transport en commun
+            </option>
+          </select>
+
+          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500">
+            ↓
+          </span>
+        </div>
       </div>
 
       <div>
@@ -97,15 +112,32 @@ export const ExpensePutForm = ({
           Statut
         </label>
 
-        <select
-          value={expenseStatut}
-          onChange={(e) => onExpenseStatutChange(e.target.value as Expense['statut'])}
-          className="w-full border border-white/15 bg-black px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-white/40"
-        >
-          <option value="En attente">En attente</option>
-          <option value="Validée">Validée</option>
-          <option value="Refusée">Refusée</option>
-        </select>
+        <div className="relative">
+          <select
+            value={expenseStatut}
+            onChange={(e) =>
+              onExpenseStatutChange(e.target.value as Expense['statut'])
+            }
+            className="w-full appearance-none border border-white/15 bg-white/[0.02] px-4 py-3 pr-10 font-mono text-sm text-white outline-none transition hover:border-white/25 focus:border-white/40 focus:ring-0"
+          >
+            <option value="" disabled className="bg-black text-zinc-500">
+              Sélectionner un statut
+            </option>
+            <option value="En attente" className="bg-black text-white">
+              En attente
+            </option>
+            <option value="Validée" className="bg-black text-white">
+              Validée
+            </option>
+            <option value="Refusée" className="bg-black text-white">
+              Refusée
+            </option>
+          </select>
+
+          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500">
+            ↓
+          </span>
+        </div>
       </div>
     </div>
   );
