@@ -44,7 +44,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   const [expenseLibelle, setExpenseLibelle] = useState('');
   const [expenseMontant, setExpenseMontant] = useState('');
   const [expenseCategorie, setExpenseCategorie] = useState('');
-  const [expenseStatut, setExpenseStatut] = useState<Expense['statut']>('En attente');
+  const [expenseStatut, setExpenseStatut] = useState('');
 
   // PROXY TACTICAL
   const { getArmies, getUniverses } = useProxyTacticalPlayground();

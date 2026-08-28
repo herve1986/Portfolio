@@ -5,12 +5,12 @@ type ExpensePutFormProps = {
   expenseLibelle: string;
   expenseMontant: string;
   expenseCategorie: string;
-  expenseStatut: Expense['statut'];
+  expenseStatut: string;
   onExpenseIdChange: (value: string) => void;
   onExpenseLibelleChange: (value: string) => void;
   onExpenseMontantChange: (value: string) => void;
   onExpenseCategorieChange: (value: string) => void;
-  onExpenseStatutChange: (value: Expense['statut']) => void;
+  onExpenseStatutChange: (value: string) => void;
 };
 
 export const ExpensePutForm = ({
@@ -115,9 +115,7 @@ export const ExpensePutForm = ({
         <div className="relative">
           <select
             value={expenseStatut}
-            onChange={(e) =>
-              onExpenseStatutChange(e.target.value as Expense['statut'])
-            }
+            onChange={(e) => onExpenseStatutChange(e.target.value)}
             className="w-full appearance-none border border-white/15 bg-white/[0.02] px-4 py-3 pr-10 font-mono text-sm text-white outline-none transition hover:border-white/25 focus:border-white/40 focus:ring-0"
           >
             <option value="" disabled className="bg-black text-zinc-500">

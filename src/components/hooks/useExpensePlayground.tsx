@@ -8,7 +8,7 @@ type UpdateExpenseData = {
   libelle: string;
   montant: string;
   categorie: string;
-  statut: Expense['statut'];
+  statut: string;
 };
 
 export const useExpensePlayground = () => {
@@ -33,12 +33,37 @@ export const useExpensePlayground = () => {
     categorie,
     statut,
   }: UpdateExpenseData): ConsoleResponse => {
+    // Vérification de l'identifiant
+    if (!expenseId.trim()) {
+      return {
+        status: 400,
+        time: '8ms',
+        message: "L'identifiant de la note de frais est obligatoire.",
+        content: {
+          error: 'Bad Request',
+        },
+      };
+    }
+
     const id = Number(expenseId);
 
-    const expense = expenses.find(
-      (item) => item.id === id
-    );
+    // ID invalide
+    if (!Number.isInteger(id) || id <= 0) {
+      return {
+        status: 400,
+        time: '8ms',
+        message: "L'identifiant de la note de frais est invalide.",
+        content: {
+          error: 'Bad Request',
+          expenseId,
+        },
+      };
+    }
 
+    // Recherche de la note de frais
+    const expense = expenses.find((item) => item.id === id);
+
+    // ID valide mais note de frais inexistante
     if (!expense) {
       return {
         status: 404,
@@ -51,40 +76,84 @@ export const useExpensePlayground = () => {
       };
     }
 
+    // Nettoyage des valeurs
+    const cleanLibelle = libelle.trim();
+    const cleanMontant = montant.trim();
+    const cleanCategorie = categorie.trim();
+    const cleanStatut = statut.trim();
+
+    const errors: Record<string, string> = {};
+
+    // Validation du libellé
+    if (!cleanLibelle) {
+      errors.libelle = 'Le champ libellé est obligatoire.';
+    } else if (cleanLibelle.length < 3) {
+      errors.libelle =
+        'Le libellé doit contenir au moins 3 caractères.';
+    }
+
+    // Validation de la catégorie
+    if (!cleanCategorie) {
+      errors.categorie = 'Le champ catégorie est obligatoire.';
+    } else if (cleanCategorie.length < 3) {
+      errors.categorie =
+        'La catégorie doit contenir au moins 3 caractères.';
+    }
+
+    // Validation du montant
+    if (!cleanMontant) {
+      errors.montant = 'Le champ montant est obligatoire.';
+    }
+
+    const parsedMontant = Number(cleanMontant);
+
     if (
-      !libelle.trim() ||
-      !montant.trim() ||
-      !categorie.trim()
+      cleanMontant &&
+      (!Number.isFinite(parsedMontant) || parsedMontant <= 0)
     ) {
+      errors.montant =
+        'Le montant doit être un nombre strictement supérieur à 0.';
+    }
+
+    // Validation du statut
+    if (!cleanStatut) {
+      errors.statut = 'Le statut est obligatoire.';
+    }
+
+    // Vérification des valeurs possibles du statut
+    const allowedStatuts: Expense['statut'][] = [
+      'En attente',
+      'Validée',
+      'Refusée',
+    ];
+
+    if (
+      cleanStatut &&
+      !allowedStatuts.includes(cleanStatut as Expense['statut'])
+    ) {
+      errors.statut = 'Le statut est invalide.';
+    }
+
+    // Erreurs de validation
+    if (Object.keys(errors).length > 0) {
       return {
-        status: 400,
+        status: 422,
         time: '8ms',
-        message: 'Tous les champs sont obligatoires.',
+        message: 'Les données envoyées sont invalides.',
         content: {
-          error: 'Bad Request',
+          error: 'Unprocessable Content',
+          errors,
         },
       };
     }
 
-    const parsedMontant = Number(montant);
-
-    if (Number.isNaN(parsedMontant)) {
-      return {
-        status: 400,
-        time: '8ms',
-        message: 'Le montant doit être un nombre valide.',
-        content: {
-          error: 'Bad Request',
-        },
-      };
-    }
-
+    // Mise à jour
     const updatedExpense: Expense = {
       ...expense,
-      libelle,
+      libelle: cleanLibelle,
       montant: parsedMontant,
-      categorie,
-      statut,
+      categorie: cleanCategorie,
+      statut: cleanStatut as Expense['statut'],
     };
 
     setExpenses((current) =>
