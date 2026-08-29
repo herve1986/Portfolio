@@ -11,6 +11,7 @@ type ResponseConsoleProps = {
   endpoint: Endpoint;
   displayedPath: string;
   response: ConsoleResponse | null;
+  loading?: boolean;
 };
 
 const getMethodClasses = (method: 'GET' | 'POST' | 'PUT' | 'DELETE') => {
@@ -32,6 +33,7 @@ export const ResponseConsole = ({
   endpoint,
   displayedPath,
   response,
+  loading = false,
 }: ResponseConsoleProps) => {
   const isSuccess =
     response !== null &&
@@ -45,24 +47,25 @@ export const ResponseConsole = ({
           Console
         </p>
 
-        {response && (
+        {response && !loading && (
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
             Status{' '}
             <span className={isSuccess ? 'text-emerald-400' : 'text-red-400'}>
               {response.status}
             </span>
             {' — '}
-            Time{' '}
-            <span className="text-zinc-300">
-              {response.time}
-            </span>
+            Time <span className="text-zinc-300">{response.time}</span>
           </p>
         )}
       </div>
 
       <div className="mt-5 border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <span className={`border px-2 py-1 font-mono text-[10px] ${getMethodClasses(endpoint.method)}`}>
+          <span
+            className={`border px-2 py-1 font-mono text-[10px] ${getMethodClasses(
+              endpoint.method
+            )}`}
+          >
             {endpoint.method}
           </span>
 
@@ -73,17 +76,29 @@ export const ResponseConsole = ({
       </div>
 
       <div className="mt-6">
-        {!response ? (
+        {loading ? (
+          <div className="flex items-center">
+            <span className="font-mono text-sm text-yellow-400">
+              // Chargement des données...
+            </span>
+
+            <span className="ml-2 inline-block h-4 w-2 animate-pulse bg-yellow-400" />
+          </div>
+        ) : !response ? (
           <div className="flex items-center">
             <span className="font-mono text-sm text-zinc-500">
-              // En attente d'une requête...
+              // En attente d&apos;une requête...
             </span>
 
             <span className="ml-2 inline-block h-4 w-2 animate-pulse bg-zinc-600" />
           </div>
         ) : (
           <div className="space-y-5">
-            <p className={`font-mono text-sm ${isSuccess ? 'text-emerald-400' : 'text-red-400'}`}>
+            <p
+              className={`font-mono text-sm ${
+                isSuccess ? 'text-emerald-400' : 'text-red-400'
+              }`}
+            >
               {isSuccess ? '✓' : '✕'} {response.message}
             </p>
 
