@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
 import { Circle, Play } from 'lucide-react';
-
 import type { PlaygroundData } from '../types/project';
-import type { Expense } from '../data/mocks/mockNoteDeFrais';
-
 import { EndpointList } from './playground/EndpointList';
 import { ResponseConsole } from './playground/ResponseConsole';
 import type { ConsoleResponse } from './playground/ResponseConsole';
 import { SchemaPanel } from './playground/SchemaPanel';
-
 import { HubPostForm } from './playground/forms/HubPostForm';
 import { HubGetForm } from './playground/forms/HubGetForm';
 import { ExpensePutForm } from './playground/forms/ExpensePutForm';
-
 import { useHubPlayground } from './hooks/useHubPlayground';
 import { useExpensePlayground } from './hooks/useExpensePlayground';
 import { useProxyTacticalPlayground } from './hooks/useProxyTacticalPlayground';
@@ -48,6 +43,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
 
   // PROXY TACTICAL
   const { getArmies, getUniverses } = useProxyTacticalPlayground();
+  const [loading, setLoading] = useState(false);
 
   // CONSOLE
   const [consoleResponse, setConsoleResponse] = useState<ConsoleResponse | null>(null);
@@ -55,6 +51,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   const handleSelectEndpoint = (index: number) => {
     setSelectedEndpointIndex(index);
     setConsoleResponse(null);
+    setLoading(false);
   };
 
   const handleRunRequest = async () => {
@@ -108,7 +105,16 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.method === 'GET' &&
       selectedEndpoint.path === '/api/Armies'
     ) {
-      setConsoleResponse(await getArmies());
+      setLoading(true);
+      setConsoleResponse(null);
+
+      try {
+        const response = await getArmies();
+        setConsoleResponse(response);
+      } finally {
+        setLoading(false);
+      }
+
       return;
     }
 
@@ -117,7 +123,16 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.method === 'GET' &&
       selectedEndpoint.path === '/api/Universes'
     ) {
-      setConsoleResponse(await getUniverses());
+      setLoading(true);
+      setConsoleResponse(null);
+
+      try {
+        const response = await getUniverses();
+        setConsoleResponse(response);
+      } finally {
+        setLoading(false);
+      }
+
       return;
     }
 
@@ -265,10 +280,11 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
           <button
             type="button"
             onClick={handleRunRequest}
-            className="mt-7 inline-flex items-center gap-3 border border-white/70 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white transition hover:bg-white hover:text-black"
+            disabled={loading}
+            className="mt-7 inline-flex items-center gap-3 border border-white/70 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white transition hover:bg-white hover:text-black disabled:cursor-wait disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
-            Run request
+            {loading ? 'Chargement...' : 'Run request'}
           </button>
         </div>
 
@@ -277,6 +293,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
           endpoint={selectedEndpoint}
           displayedPath={getDisplayedPath()}
           response={consoleResponse}
+          loading={loading}
         />
       </div>
 

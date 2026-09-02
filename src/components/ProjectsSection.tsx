@@ -79,18 +79,24 @@ export const WorkSection: React.FC = () => {
                     onClick={() => toggleProject(project.num)}
                     aria-expanded={isOpen}
                     className="
-                      inline-flex items-center gap-2
+                      inline-flex items-center gap-3
+                      border border-white/30
+                      bg-white/[0.06]
+                      px-4 py-2.5
                       font-mono-tech
                       text-[10px]
                       uppercase
-                      tracking-[0.25em]
-                      text-zinc-400
-                      transition-colors
-                      hover:text-white
+                      tracking-[0.22em]
+                      text-white
+                      transition-all
+                      duration-300
+                      hover:border-white
+                      hover:bg-white
+                      hover:text-black
                     "
                   >
                     <span>
-                      {isOpen ? 'Fermer' : 'Inspecter'}
+                      {isOpen ? 'Masquer' : 'Tester l’API'}
                     </span>
 
                     <ChevronDown
