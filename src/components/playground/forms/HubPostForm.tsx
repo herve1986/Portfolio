@@ -1,3 +1,5 @@
+import { useLanguage } from '../../../context/LanguageContext';
+
 type HubPostFormProps = {
   nom: string;
   categorie: string;
@@ -11,15 +13,17 @@ export const HubPostForm = ({
   onNomChange,
   onCategorieChange,
 }: HubPostFormProps) => {
+  const { t } = useLanguage();
+
   return (
     <div className="mt-7 space-y-4">
       <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-400">
-        Request body
+        {t.hubPostForm.requestBody}
       </p>
 
       <div>
         <label className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-          Nom
+          {t.hubPostForm.name}
         </label>
 
         <input
@@ -33,7 +37,7 @@ export const HubPostForm = ({
 
       <div>
         <label className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-          Catégorie
+          {t.hubPostForm.category}
         </label>
 
         <input

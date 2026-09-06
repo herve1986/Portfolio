@@ -1,4 +1,5 @@
 import type { Endpoint } from '../../types/project';
+import { useLanguage } from '../../context/LanguageContext';
 
 export type ConsoleResponse = {
   status: number;
@@ -35,6 +36,8 @@ export const ResponseConsole = ({
   response,
   loading = false,
 }: ResponseConsoleProps) => {
+  const { t } = useLanguage();
+
   const isSuccess =
     response !== null &&
     response.status >= 200 &&
@@ -44,17 +47,18 @@ export const ResponseConsole = ({
     <div className="min-h-[350px] p-7 lg:col-span-7">
       <div className="flex items-start justify-between gap-5">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
-          Console
+          {t.responseConsole.console}
         </p>
 
         {response && !loading && (
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
-            Status{' '}
+            {t.responseConsole.status}{' '}
             <span className={isSuccess ? 'text-emerald-400' : 'text-red-400'}>
               {response.status}
             </span>
             {' — '}
-            Time <span className="text-zinc-300">{response.time}</span>
+            {t.responseConsole.time}{' '}
+            <span className="text-zinc-300">{response.time}</span>
           </p>
         )}
       </div>
@@ -79,7 +83,7 @@ export const ResponseConsole = ({
         {loading ? (
           <div className="flex items-center">
             <span className="font-mono text-sm text-yellow-400">
-              // Chargement des données...
+              {t.responseConsole.loading}
             </span>
 
             <span className="ml-2 inline-block h-4 w-2 animate-pulse bg-yellow-400" />
@@ -87,7 +91,7 @@ export const ResponseConsole = ({
         ) : !response ? (
           <div className="flex items-center">
             <span className="font-mono text-sm text-zinc-500">
-              // En attente d&apos;une requête...
+              {t.responseConsole.waiting}
             </span>
 
             <span className="ml-2 inline-block h-4 w-2 animate-pulse bg-zinc-600" />

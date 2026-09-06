@@ -3,9 +3,22 @@ import type { Project } from '../types/project';
 export const projects: Project[] = [
   {
     num: '001',
-    title: 'Hub',
-    subtitle: "PORTAIL D'ENTREPRISE — 2026",
-    description: "Portail d'entreprise pour la gestion des applications.",
+
+    title: {
+      fr: 'Hub',
+      en: 'Hub',
+    },
+
+    subtitle: {
+      fr: "PORTAIL D'ENTREPRISE — 2026",
+      en: 'COMPANY PORTAL — 2026',
+    },
+
+    description: {
+      fr: "Portail d'entreprise pour la gestion des applications.",
+      en: 'Company portal for application management.',
+    },
+
     tech: ['C#', 'REACT', 'SQL SERVER'],
 
     images: [
@@ -20,7 +33,10 @@ export const projects: Project[] = [
         {
           method: 'POST',
           path: '/api/hub/applications',
-          label: 'Ajouter une nouvelle application',
+          label: {
+            fr: 'Ajouter une nouvelle application',
+            en: 'Add a new application',
+          },
           body: [
             {
               name: 'nom',
@@ -37,7 +53,10 @@ export const projects: Project[] = [
         {
           method: 'GET',
           path: '/api/hub/{applicationId}',
-          label: 'Récupérer une application par son id',
+          label: {
+            fr: 'Récupérer une application par son id',
+            en: 'Retrieve an application by its ID',
+          },
         },
       ],
 
@@ -70,11 +89,24 @@ export const projects: Project[] = [
 
   {
     num: '002',
-    title: 'Note de frais',
-    subtitle: 'APPLICATION DE GESTION DES NOTES DE FRAIS — 2026',
+
+    title: {
+      fr: 'Note de frais',
+      en: 'Expense Report',
+    },
+
+    subtitle: {
+      fr: 'APPLICATION DE GESTION DES NOTES DE FRAIS — 2026',
+      en: 'EXPENSE REPORT MANAGEMENT APPLICATION — 2026',
+    },
+
     seed: 2,
-    description:
-      'Application de gestion des notes de frais pour les déplacements professionnels.',
+
+    description: {
+      fr: 'Application de gestion des notes de frais pour les déplacements professionnels.',
+      en: 'Expense report management application for business travel.',
+    },
+
     tech: ['C#', 'REACT', 'SQL SERVER'],
 
     images: [
@@ -90,12 +122,18 @@ export const projects: Project[] = [
         {
           method: 'GET',
           path: '/api/expenses',
-          label: 'Récupérer les notes de frais',
+          label: {
+            fr: 'Récupérer les notes de frais',
+            en: 'Retrieve expense reports',
+          },
         },
         {
           method: 'PUT',
           path: '/api/expenses/{expenseId}',
-          label: 'Mettre à jour une note de frais',
+          label: {
+            fr: 'Mettre à jour une note de frais',
+            en: 'Update an expense report',
+          },
           body: [
             {
               name: 'libelle',
@@ -154,11 +192,24 @@ export const projects: Project[] = [
 
   {
     num: '003',
-    title: 'Warhammer Proxy Tactical',
-    subtitle: "APPLICATION DE GESTION DES FICHIERS D'IMPRESSION 3D — 2026",
+
+    title: {
+      fr: 'Warhammer Proxy Tactical',
+      en: 'Warhammer Proxy Tactical',
+    },
+
+    subtitle: {
+      fr: "APPLICATION DE GESTION DES FICHIERS D'IMPRESSION 3D — 2026",
+      en: '3D PRINTING FILE MANAGEMENT APPLICATION — 2026',
+    },
+
     seed: 3,
-    description:
-      "Application de gestion des fichiers d'impression 3D pour les figurines des jeux Warhammer.",
+
+    description: {
+      fr: "Application de gestion des fichiers d'impression 3D pour les figurines des jeux Warhammer.",
+      en: '3D printing file management application for Warhammer miniatures.',
+    },
+
     tech: ['C#', 'REACT', 'DOCKER', 'POSTGRESQL'],
 
     images: [
@@ -172,12 +223,18 @@ export const projects: Project[] = [
         {
           method: 'GET',
           path: '/api/Armies',
-          label: 'Récupérer les armées de 40k',
+          label: {
+            fr: 'Récupérer les armées de 40k',
+            en: 'Retrieve 40k armies',
+          },
         },
         {
           method: 'GET',
           path: '/api/Universes',
-          label: 'Récupérer les univers de jeux warhammer',
+          label: {
+            fr: 'Récupérer les univers de jeux Warhammer',
+            en: 'Retrieve Warhammer game universes',
+          },
         },
       ],
 

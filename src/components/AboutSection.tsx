@@ -1,26 +1,14 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const AboutSection: React.FC = () => {
-  const aboutPoints = [
-    {
-      num: '01',
-      title: 'Mon parcours',
-      desc: "Je suis un développeur passionné par la création d'expériences numériques modernes, performantes et accessibles. Mon parcours m'a permis de travailler sur différents types de projets et de développer une approche technique.",
-      activeDot: true,
-    },
-    {
-      num: '02',
-      title: 'Mon approche',
-      desc: "Je conçois des architectures backend robustes, maintenables et capables d’évoluer avec les besoins du projet. Je privilégie des API claires, une bonne séparation des responsabilités, une gestion fiable des données et une attention particulière portée aux performances, à la sécurité et à l’observabilité.",
-      activeDot: false,
-    },
-    {
-      num: '03',
-      title: 'Mes objectifs',
-      desc: "Je souhaite continuer à développer mes compétences, découvrir de nouvelles technologies et participer à des projets ambitieux. Mon objectif est de créer des produits utiles qui combinent performance et fiabilité.",
-      activeDot: false,
-    },
-  ];
+  const { t } = useLanguage();
+
+  const aboutPoints = t.about.points.map((point, index) => ({
+    num: `0${index + 1}`,
+    title: point.title,
+    desc: point.desc,
+  }));
 
   return (
     <section
@@ -32,11 +20,10 @@ export const AboutSection: React.FC = () => {
         <span className="text-zinc-500">[01]</span>
 
         <span className="font-semibold text-white">
-          À propos
+          {t.about.sectionTitle}
         </span>
 
-        <div className="relative h-px flex-1 bg-white/30">
-        </div>
+        <div className="relative h-px flex-1 bg-white/30" />
       </div>
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -47,7 +34,7 @@ export const AboutSection: React.FC = () => {
           </p>
 
           <p className="mt-4 max-w-xs font-grotesk text-sm leading-relaxed text-zinc-400">
-            Développeur backend spécialisé dans la conception de systèmes fiables, performants et évolutifs.
+            {t.about.roleDescription}
           </p>
         </div>
 
@@ -82,4 +69,3 @@ export const AboutSection: React.FC = () => {
     </section>
   );
 };
-

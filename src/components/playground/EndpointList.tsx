@@ -1,4 +1,5 @@
 import type { Endpoint } from '../../types/project';
+import { useLanguage } from '../../context/LanguageContext';
 
 type EndpointListProps = {
   endpoints: Endpoint[];
@@ -26,6 +27,8 @@ export const EndpointList = ({
   selectedEndpointIndex,
   onSelectEndpoint,
 }: EndpointListProps) => {
+  const { language } = useLanguage();
+
   return (
     <>
       <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
@@ -53,7 +56,7 @@ export const EndpointList = ({
                 </p>
 
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-                  {endpoint.label}
+                  {endpoint.label[language]}
                 </p>
               </div>
             </button>

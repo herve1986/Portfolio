@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { initialExpenses } from '@/src/data/mocks/mockNoteDeFrais';
 import type { Expense } from '@/src/data/mocks/mockNoteDeFrais';
 import type { ConsoleResponse } from '../playground/ResponseConsole';
+import { useLanguage } from '../../context/LanguageContext';
 
 type UpdateExpenseData = {
   expenseId: string;
@@ -12,13 +13,15 @@ type UpdateExpenseData = {
 };
 
 export const useExpensePlayground = () => {
+  const { t } = useLanguage();
+
   const [expenses, setExpenses] = useState<Expense[]>(initialExpenses);
 
   const getExpenses = (): ConsoleResponse => {
     return {
       status: 200,
       time: '21ms',
-      message: 'Notes de frais récupérées avec succès.',
+      message: t.expensePlayground.fetchSuccess,
       content: {
         count: expenses.length,
         expenses,
@@ -38,7 +41,7 @@ export const useExpensePlayground = () => {
       return {
         status: 400,
         time: '8ms',
-        message: "L'identifiant de la note de frais est obligatoire.",
+        message: t.expensePlayground.idRequired,
         content: {
           error: 'Bad Request',
         },
@@ -52,7 +55,7 @@ export const useExpensePlayground = () => {
       return {
         status: 400,
         time: '8ms',
-        message: "L'identifiant de la note de frais est invalide.",
+        message: t.expensePlayground.idInvalid,
         content: {
           error: 'Bad Request',
           expenseId,
@@ -68,7 +71,7 @@ export const useExpensePlayground = () => {
       return {
         status: 404,
         time: '11ms',
-        message: 'Note de frais introuvable.',
+        message: t.expensePlayground.notFound,
         content: {
           error: 'Not Found',
           expenseId: id,
@@ -86,23 +89,21 @@ export const useExpensePlayground = () => {
 
     // Validation du libellé
     if (!cleanLibelle) {
-      errors.libelle = 'Le champ libellé est obligatoire.';
+      errors.libelle = t.expensePlayground.labelRequired;
     } else if (cleanLibelle.length < 3) {
-      errors.libelle =
-        'Le libellé doit contenir au moins 3 caractères.';
+      errors.libelle = t.expensePlayground.labelMinLength;
     }
 
     // Validation de la catégorie
     if (!cleanCategorie) {
-      errors.categorie = 'Le champ catégorie est obligatoire.';
+      errors.categorie = t.expensePlayground.categoryRequired;
     } else if (cleanCategorie.length < 3) {
-      errors.categorie =
-        'La catégorie doit contenir au moins 3 caractères.';
+      errors.categorie = t.expensePlayground.categoryMinLength;
     }
 
     // Validation du montant
     if (!cleanMontant) {
-      errors.montant = 'Le champ montant est obligatoire.';
+      errors.montant = t.expensePlayground.amountRequired;
     }
 
     const parsedMontant = Number(cleanMontant);
@@ -111,13 +112,12 @@ export const useExpensePlayground = () => {
       cleanMontant &&
       (!Number.isFinite(parsedMontant) || parsedMontant <= 0)
     ) {
-      errors.montant =
-        'Le montant doit être un nombre strictement supérieur à 0.';
+      errors.montant = t.expensePlayground.amountInvalid;
     }
 
     // Validation du statut
     if (!cleanStatut) {
-      errors.statut = 'Le statut est obligatoire.';
+      errors.statut = t.expensePlayground.statusRequired;
     }
 
     // Vérification des valeurs possibles du statut
@@ -131,7 +131,7 @@ export const useExpensePlayground = () => {
       cleanStatut &&
       !allowedStatuts.includes(cleanStatut as Expense['statut'])
     ) {
-      errors.statut = 'Le statut est invalide.';
+      errors.statut = t.expensePlayground.statusInvalid;
     }
 
     // Erreurs de validation
@@ -139,7 +139,7 @@ export const useExpensePlayground = () => {
       return {
         status: 422,
         time: '8ms',
-        message: 'Les données envoyées sont invalides.',
+        message: t.expensePlayground.invalidData,
         content: {
           error: 'Unprocessable Content',
           errors,
@@ -165,7 +165,7 @@ export const useExpensePlayground = () => {
     return {
       status: 200,
       time: '27ms',
-      message: 'Note de frais mise à jour avec succès.',
+      message: t.expensePlayground.updateSuccess,
       content: updatedExpense,
     };
   };

@@ -1,3 +1,8 @@
+export type LocalizedText = {
+  fr: string;
+  en: string;
+};
+
 export type EndpointField = {
   name: string;
   type: string;
@@ -7,7 +12,7 @@ export type EndpointField = {
 export type Endpoint = {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE';
   path: string;
-  label: string;
+  label: LocalizedText;
   body?: EndpointField[];
 };
 
@@ -38,9 +43,9 @@ export type PlaygroundData = {
 
 export type Project = {
   num: string;
-  title: string;
-  subtitle: string;
-  description: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  description: LocalizedText;
   tech: string[];
   images: string[];
   seed?: number;

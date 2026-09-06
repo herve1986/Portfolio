@@ -1,25 +1,28 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 export const StackSection: React.FC = () => {
+  const { t } = useLanguage();
+
   const categories = [
     {
       num: '01',
-      title: 'LANGUAGES',
+      title: t.stackSection.categories.languages,
       items: ['C#', 'PHP', 'Java'],
     },
     {
       num: '02',
-      title: 'DATABASES',
+      title: t.stackSection.categories.databases,
       items: ['PostgreSQL', 'SQL Server'],
     },
     {
       num: '03',
-      title: 'INFRASTRUCTURE',
+      title: t.stackSection.categories.infrastructure,
       items: ['Docker', 'Azure'],
     },
     {
       num: '04',
-      title: 'OUTILS',
+      title: t.stackSection.categories.tools,
       items: ['Git', 'Postman', 'Swagger'],
     },
   ];
@@ -29,13 +32,15 @@ export const StackSection: React.FC = () => {
       {/* Section Header Line */}
       <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-16">
         <span className="text-zinc-500">[02]</span>
-        <span className="text-white font-semibold">TECHNOLOGIES</span>
+        <span className="text-white font-semibold">
+          {t.stackSection.sectionTitle}
+        </span>
         <div className="flex-1 h-px bg-white/30 relative"></div>
       </div>
 
       {/* 2x2 Bordered Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 border border-white/10 divide-y divide-white/10 md:divide-y-0 md:divide-x">
-        {categories.map((cat, idx) => (
+        {categories.map((cat) => (
           <div
             key={cat.num}
             className="p-8 sm:p-12 bg-white/[0.01] hover:bg-white/[0.05] transition-colors duration-300"

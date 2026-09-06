@@ -6,7 +6,6 @@ import { StackSection } from './components/TechnologySection';
 import { WorkSection } from './components/ProjectsSection';
 import { TrajectorySection } from './components/TrajectorySection';
 import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('about');
@@ -48,8 +47,6 @@ export default function App() {
         <TrajectorySection />
         <ContactSection />
       </main>
-
-      <Footer />
     </div>
   );
 }

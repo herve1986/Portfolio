@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Circle, Play } from 'lucide-react';
 import type { PlaygroundData } from '../types/project';
 import { EndpointList } from './playground/EndpointList';
@@ -11,6 +11,7 @@ import { ExpensePutForm } from './playground/forms/ExpensePutForm';
 import { useHubPlayground } from './hooks/useHubPlayground';
 import { useExpensePlayground } from './hooks/useExpensePlayground';
 import { useProxyTacticalPlayground } from './hooks/useProxyTacticalPlayground';
+import { useLanguage } from '../context/LanguageContext';
 
 type ProjectDetailsProps = {
   title: string;
@@ -21,6 +22,8 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   title,
   playground,
 }) => {
+  const { t } = useLanguage();
+
   const [selectedEndpointIndex, setSelectedEndpointIndex] = useState(0);
 
   const selectedEndpoint = playground.endpoints[selectedEndpointIndex];
@@ -43,10 +46,12 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
 
   // PROXY TACTICAL
   const { getArmies, getUniverses } = useProxyTacticalPlayground();
+
   const [loading, setLoading] = useState(false);
 
   // CONSOLE
-  const [consoleResponse, setConsoleResponse] = useState<ConsoleResponse | null>(null);
+  const [consoleResponse, setConsoleResponse] =
+    useState<ConsoleResponse | null>(null);
 
   const handleSelectEndpoint = (index: number) => {
     setSelectedEndpointIndex(index);
@@ -140,7 +145,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
     setConsoleResponse({
       status: 400,
       time: '5ms',
-      message: 'Endpoint non simulé.',
+      message: t.projectDetails.endpointNotSimulated,
       content: {
         method: selectedEndpoint.method,
         path: selectedEndpoint.path,
@@ -155,7 +160,10 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.path === '/api/hub/{applicationId}' &&
       applicationId
     ) {
-      return selectedEndpoint.path.replace('{applicationId}', applicationId);
+      return selectedEndpoint.path.replace(
+        '{applicationId}',
+        applicationId
+      );
     }
 
     // NOTE DE FRAIS
@@ -178,7 +186,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
           <span>&gt;_</span>
           <span>{title}</span>
           <span>·</span>
-          <span>Playground</span>
+          <span>{t.projectDetails.playground}</span>
         </div>
 
         <div className="flex items-center gap-3">
@@ -210,7 +218,8 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
 
           {/* HUB GET */}
           {selectedEndpoint.method === 'GET' &&
-            selectedEndpoint.path === '/api/hub/{applicationId}' && (
+            selectedEndpoint.path ===
+              '/api/hub/{applicationId}' && (
               <HubGetForm
                 applicationId={applicationId}
                 onApplicationIdChange={setApplicationId}
@@ -222,18 +231,19 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
             selectedEndpoint.path === '/api/expenses' && (
               <div className="mt-7">
                 <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
-                  Aucun paramètre requis
+                  {t.projectDetails.noParameterRequired}
                 </p>
 
                 <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
-                  Cette requête retourne toutes les notes de frais.
+                  {t.projectDetails.expensesDescription}
                 </p>
               </div>
             )}
 
           {/* NOTE DE FRAIS PUT */}
           {selectedEndpoint.method === 'PUT' &&
-            selectedEndpoint.path === '/api/expenses/{expenseId}' && (
+            selectedEndpoint.path ===
+              '/api/expenses/{expenseId}' && (
               <ExpensePutForm
                 expenseId={expenseId}
                 expenseLibelle={expenseLibelle}
@@ -253,11 +263,11 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
             selectedEndpoint.path === '/api/Armies' && (
               <div className="mt-7">
                 <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
-                  Aucun paramètre requis
+                  {t.projectDetails.noParameterRequired}
                 </p>
 
                 <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
-                  Cette requête récupère les armées Warhammer 40,000 depuis l&apos;API Proxy Tactical.
+                  {t.projectDetails.armiesDescription}
                 </p>
               </div>
             )}
@@ -267,11 +277,11 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
             selectedEndpoint.path === '/api/Universes' && (
               <div className="mt-7">
                 <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
-                  Aucun paramètre requis
+                  {t.projectDetails.noParameterRequired}
                 </p>
 
                 <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
-                  Cette requête récupère la liste des univers depuis l&apos;API Proxy Tactical.
+                  {t.projectDetails.universesDescription}
                 </p>
               </div>
             )}
@@ -284,7 +294,10 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
             className="mt-7 inline-flex items-center gap-3 border border-white/70 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white transition hover:bg-white hover:text-black disabled:cursor-wait disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
-            {loading ? 'Chargement...' : 'Run request'}
+
+            {loading
+              ? t.projectDetails.loading
+              : t.projectDetails.runRequest}
           </button>
         </div>
 

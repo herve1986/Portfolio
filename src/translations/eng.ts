@@ -1,0 +1,225 @@
+const eng = {
+  navbar: {
+    about: 'About',
+    technologies: 'Technologies',
+    projects: 'Projects',
+    trajectory: 'Journey',
+    contact: 'Contact',
+  },
+
+  about: {
+    sectionTitle: 'About',
+    roleDescription:
+      'Backend developer specializing in the design of reliable, high-performance and scalable systems.',
+
+    points: [
+      {
+        title: 'My journey',
+        desc: 'I am a developer passionate about creating modern, high-performance and accessible digital experiences. My career has allowed me to work on different types of projects and develop a strong technical approach.',
+      },
+      {
+        title: 'My approach',
+        desc: 'I design robust, maintainable backend architectures that can evolve with project requirements. I focus on clear APIs, strong separation of responsibilities, reliable data management, and careful attention to performance, security and observability.',
+      },
+      {
+        title: 'My goals',
+        desc: 'I want to continue developing my skills, discovering new technologies and contributing to ambitious projects. My goal is to build useful products that combine performance and reliability.',
+      },
+    ],
+  },
+
+    contact: {
+    sectionTitle: 'Contact',
+
+    intro:
+        'A system to scale, a backend architecture to strengthen, or a project to build? Feel free to reach out directly.',
+
+    successTitle: 'Message sent',
+
+    sendAnother: 'Send another message',
+
+    fields: {
+        name: 'Name',
+        email: 'Email',
+        message: 'Message',
+    },
+
+    placeholders: {
+        email: 'Your_Email@example.com',
+        message: 'Tell me more about it...',
+    },
+
+    send: 'Send',
+    sending: 'Sending...',
+    },
+
+    hero: {
+        role: 'Backend developer',
+        titleTop: 'Backend',
+        titleBottom: 'Developer',
+        description: 'I design the systems you never see, but rely on every day.',
+    },
+
+    square: {
+        available: 'Available for your projects',
+        downloadCv: 'Download CV',
+    },
+
+    carousel: {
+        noImage: 'No image available',
+        captureAlt: 'Screenshot',
+    },
+
+    projectDetails: {
+        playground: 'Playground',
+        noParameterRequired: 'No parameter required',
+        expensesDescription: 'This request returns all expense reports.',
+        armiesDescription: 'This request retrieves the Warhammer 40,000 armies from the Proxy Tactical API.',
+        universesDescription: 'This request retrieves the list of universes from the Proxy Tactical API.',
+        loading: 'Loading...',
+        runRequest: 'Run request',
+        endpointNotSimulated: 'Endpoint not simulated.',
+    },
+    expensePlayground: {
+        fetchSuccess: 'Expense reports retrieved successfully.',
+
+        idRequired: 'The expense report ID is required.',
+        idInvalid: 'The expense report ID is invalid.',
+        notFound: 'Expense report not found.',
+
+        labelRequired: 'The label field is required.',
+        labelMinLength: 'The label must contain at least 3 characters.',
+
+        categoryRequired: 'The category field is required.',
+        categoryMinLength: 'The category must contain at least 3 characters.',
+
+        amountRequired: 'The amount field is required.',
+        amountInvalid: 'The amount must be a number strictly greater than 0.',
+
+        statusRequired: 'The status is required.',
+        statusInvalid: 'The status is invalid.',
+
+        invalidData: 'The submitted data is invalid.',
+        updateSuccess: 'Expense report updated successfully.',
+    },
+
+    hubPlayground: {
+        invalidRequestFormat: 'Invalid request format.',
+
+        nameRequired: 'The name field is required.',
+        categoryRequired: 'The category field is required.',
+
+        nameMinLength: 'The name must contain at least 3 characters.',
+        categoryMinLength: 'The category must contain at least 3 characters.',
+
+        invalidData: 'The submitted data is invalid.',
+
+        duplicateApplication: 'An application with this name already exists.',
+        duplicateName: 'This name is already in use.',
+
+        createSuccess: 'Application created successfully.',
+
+        idRequired: 'The application ID is required.',
+        idInvalid: 'The application ID is invalid.',
+
+        notFound: 'Application not found.',
+        fetchSuccess: 'Application retrieved successfully.',
+    },
+
+    proxyTacticalPlayground: {
+        armiesFetchError: 'Unable to retrieve armies.',
+        armiesFetchSuccess: 'Warhammer 40,000 armies retrieved successfully.',
+        universesFetchError: 'Unable to retrieve universes.',
+        universesFetchSuccess: 'Universes retrieved successfully.',
+        serverUnavailable: 'Unable to contact the server.',
+    },
+
+    expensePutForm: {
+        requestBody: 'Request body',
+        expenseId: 'Expense ID',
+        label: 'Label',
+        amount: 'Amount',
+        category: 'Category',
+        status: 'Status',
+
+        placeholders: {
+            label: 'Client trip to Brussels',
+        },
+
+        categoryPlaceholder: 'Select a category',
+        statusPlaceholder: 'Select a status',
+
+        categories: {
+            car: 'Car',
+            bike: 'Bike',
+            publicTransport: 'Public transport',
+        },
+
+        statuses: {
+            pending: 'Pending',
+            approved: 'Approved',
+            rejected: 'Rejected',
+        },
+    },
+
+    hubPostForm: {
+        requestBody: 'Request body',
+        name: 'Name',
+        category: 'Category',
+    },
+
+    responseConsole: {
+    console: 'Console',
+    status: 'Status',
+    time: 'Time',
+    loading: '// Loading data...',
+    waiting: '// Waiting for a request...',
+    },
+
+    workSection: {
+    sectionTitle: 'Projects',
+    hide: 'Hide',
+    testApi: 'Test API',
+    playgroundSoon: 'Playground coming soon for',
+    },
+
+    stackSection: {
+    sectionTitle: 'Technologies',
+    categories: {
+        languages: 'Languages',
+        databases: 'Databases',
+        infrastructure: 'Infrastructure',
+        tools: 'Tools',
+    },
+    },
+
+    trajectorySection: {
+    sectionTitle: 'Journey',
+
+    items: [
+        {
+        period: '2025 — 2026',
+        role: 'Junior Backend Developer Intern',
+        company: 'SWCS',
+        description:
+            'Development of applications for internal company needs, using modern technologies and following development best practices.',
+        },
+        {
+        period: '2024 — 2025',
+        role: 'Junior Backend Developer Intern',
+        company: 'Wall Industries',
+        description:
+            'Development of backend applications for internal data management.',
+        },
+        {
+        period: '2024 — 2026',
+        role: 'Developer Student',
+        company: 'IFAPME',
+        description:
+            'Backend web development studies with a focus on modern technologies and development best practices.',
+        },
+    ],
+    },
+};
+
+export default eng;

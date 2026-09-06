@@ -1,4 +1,5 @@
 import type { Expense } from '../../../data/mocks/mockNoteDeFrais';
+import { useLanguage } from '../../../context/LanguageContext';
 
 type ExpensePutFormProps = {
   expenseId: string;
@@ -25,15 +26,17 @@ export const ExpensePutForm = ({
   onExpenseCategorieChange,
   onExpenseStatutChange,
 }: ExpensePutFormProps) => {
+  const { t } = useLanguage();
+
   return (
     <div className="mt-7 space-y-4">
       <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-400">
-        Request body
+        {t.expensePutForm.requestBody}
       </p>
 
       <div>
         <label className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-          Expense ID
+          {t.expensePutForm.expenseId}
         </label>
 
         <input
@@ -48,21 +51,21 @@ export const ExpensePutForm = ({
 
       <div>
         <label className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-          Libellé
+          {t.expensePutForm.label}
         </label>
 
         <input
           type="text"
           value={expenseLibelle}
           onChange={(e) => onExpenseLibelleChange(e.target.value)}
-          placeholder="Déplacement client Bruxelles"
+          placeholder={t.expensePutForm.placeholders.label}
           className="w-full border border-white/15 bg-white/[0.02] px-4 py-3 font-mono text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-white/40"
         />
       </div>
 
       <div>
         <label className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-          Montant
+          {t.expensePutForm.amount}
         </label>
 
         <input
@@ -78,7 +81,7 @@ export const ExpensePutForm = ({
 
       <div>
         <label className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-          Catégorie
+          {t.expensePutForm.category}
         </label>
 
         <div className="relative">
@@ -88,16 +91,19 @@ export const ExpensePutForm = ({
             className="w-full appearance-none border border-white/15 bg-white/[0.02] px-4 py-3 pr-10 font-mono text-sm text-white outline-none transition hover:border-white/25 focus:border-white/40 focus:ring-0"
           >
             <option value="" disabled className="bg-black text-zinc-500">
-              Sélectionner une catégorie
+              {t.expensePutForm.categoryPlaceholder}
             </option>
+
             <option value="Voiture" className="bg-black text-white">
-              Voiture
+              {t.expensePutForm.categories.car}
             </option>
+
             <option value="Vélo" className="bg-black text-white">
-              Vélo
+              {t.expensePutForm.categories.bike}
             </option>
+
             <option value="Transport en commun" className="bg-black text-white">
-              Transport en commun
+              {t.expensePutForm.categories.publicTransport}
             </option>
           </select>
 
@@ -109,7 +115,7 @@ export const ExpensePutForm = ({
 
       <div>
         <label className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-          Statut
+          {t.expensePutForm.status}
         </label>
 
         <div className="relative">
@@ -119,16 +125,19 @@ export const ExpensePutForm = ({
             className="w-full appearance-none border border-white/15 bg-white/[0.02] px-4 py-3 pr-10 font-mono text-sm text-white outline-none transition hover:border-white/25 focus:border-white/40 focus:ring-0"
           >
             <option value="" disabled className="bg-black text-zinc-500">
-              Sélectionner un statut
+              {t.expensePutForm.statusPlaceholder}
             </option>
+
             <option value="En attente" className="bg-black text-white">
-              En attente
+              {t.expensePutForm.statuses.pending}
             </option>
+
             <option value="Validée" className="bg-black text-white">
-              Validée
+              {t.expensePutForm.statuses.approved}
             </option>
+
             <option value="Refusée" className="bg-black text-white">
-              Refusée
+              {t.expensePutForm.statuses.rejected}
             </option>
           </select>
 

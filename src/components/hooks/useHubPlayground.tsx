@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { initialApplications } from '@/src/data/mocks/mockHub';
 import type { Application } from '@/src/data/mocks/mockHub';
 import type { ConsoleResponse } from '../playground/ResponseConsole';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const useHubPlayground = () => {
+  const { t } = useLanguage();
+
   const [applications, setApplications] =
     useState<Application[]>(initialApplications);
 
@@ -16,7 +19,7 @@ export const useHubPlayground = () => {
       return {
         status: 400,
         time: '8ms',
-        message: 'Format de requête invalide.',
+        message: t.hubPlayground.invalidRequestFormat,
         content: {
           error: 'Bad Request',
         },
@@ -30,20 +33,19 @@ export const useHubPlayground = () => {
     const errors: Record<string, string> = {};
 
     if (!cleanNom) {
-      errors.nom = 'Le champ nom est obligatoire.';
+      errors.nom = t.hubPlayground.nameRequired;
     }
 
     if (!cleanCategorie) {
-      errors.categorie = 'Le champ catégorie est obligatoire.';
+      errors.categorie = t.hubPlayground.categoryRequired;
     }
 
     if (cleanNom && cleanNom.length < 3) {
-      errors.nom = 'Le nom doit contenir au moins 3 caractères.';
+      errors.nom = t.hubPlayground.nameMinLength;
     }
 
     if (cleanCategorie && cleanCategorie.length < 3) {
-      errors.categorie =
-        'La catégorie doit contenir au moins 3 caractères.';
+      errors.categorie = t.hubPlayground.categoryMinLength;
     }
 
     // Si une ou plusieurs erreurs de validation sont présentes
@@ -51,7 +53,7 @@ export const useHubPlayground = () => {
       return {
         status: 422,
         time: '8ms',
-        message: 'Les données envoyées sont invalides.',
+        message: t.hubPlayground.invalidData,
         content: {
           error: 'Unprocessable Content',
           errors,
@@ -69,11 +71,11 @@ export const useHubPlayground = () => {
       return {
         status: 409,
         time: '10ms',
-        message: 'Une application avec ce nom existe déjà.',
+        message: t.hubPlayground.duplicateApplication,
         content: {
           error: 'Conflict',
           errors: {
-            nom: 'Ce nom est déjà utilisé.',
+            nom: t.hubPlayground.duplicateName,
           },
         },
       };
@@ -99,7 +101,7 @@ export const useHubPlayground = () => {
     return {
       status: 201,
       time: '36ms',
-      message: 'Application créée avec succès.',
+      message: t.hubPlayground.createSuccess,
       content: newApplication,
     };
   };
@@ -112,7 +114,7 @@ export const useHubPlayground = () => {
       return {
         status: 400,
         time: '8ms',
-        message: "L'identifiant de l'application est obligatoire.",
+        message: t.hubPlayground.idRequired,
         content: {
           error: 'Bad Request',
         },
@@ -126,7 +128,7 @@ export const useHubPlayground = () => {
       return {
         status: 400,
         time: '8ms',
-        message: "L'identifiant de l'application est invalide.",
+        message: t.hubPlayground.idInvalid,
         content: {
           error: 'Bad Request',
           applicationId,
@@ -143,7 +145,7 @@ export const useHubPlayground = () => {
       return {
         status: 404,
         time: '12ms',
-        message: 'Application introuvable.',
+        message: t.hubPlayground.notFound,
         content: {
           error: 'Not Found',
           applicationId: id,
@@ -154,7 +156,7 @@ export const useHubPlayground = () => {
     return {
       status: 200,
       time: '18ms',
-      message: 'Application récupérée avec succès.',
+      message: t.hubPlayground.fetchSuccess,
       content: application,
     };
   };

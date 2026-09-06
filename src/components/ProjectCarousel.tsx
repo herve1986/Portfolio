@@ -1,13 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 interface ProjectCarouselProps {
   images: string[];
 }
 
 export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
+  const { t } = useLanguage();
+
   const [current, setCurrent] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+
+  const previous = () => {
+    setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  };
+
+  const next = () => {
+    setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -36,18 +47,10 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
   if (!images || images.length === 0) {
     return (
       <div className="flex h-[300px] items-center justify-center rounded-sm border border-white/10 bg-zinc-950 text-sm text-zinc-500">
-        Aucune image disponible
+        {t.carousel.noImage}
       </div>
     );
   }
-
-  const previous = () => {
-    setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  };
-
-  const next = () => {
-    setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  };
 
   return (
     <>
@@ -55,7 +58,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
       <div className="group relative overflow-hidden rounded-sm border border-white/10 bg-zinc-950">
         <img
           src={images[current]}
-          alt={`Capture ${current + 1}`}
+          alt={`${t.carousel.captureAlt} ${current + 1}`}
           onClick={() => setIsOpen(true)}
           className="h-[300px] w-full cursor-zoom-in object-contain transition-transform duration-500 group-hover:scale-105"
         />
@@ -64,20 +67,14 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
 
         {/* Bouton précédent */}
         {images.length > 1 && (
-          <button
-            onClick={previous}
-            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white opacity-0 transition-opacity duration-300 hover:bg-black/80 group-hover:opacity-100"
-          >
+          <button onClick={previous} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white opacity-0 transition-opacity duration-300 hover:bg-black/80 group-hover:opacity-100">
             <ChevronLeft size={18} />
           </button>
         )}
 
         {/* Bouton suivant */}
         {images.length > 1 && (
-          <button
-            onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white opacity-0 transition-opacity duration-300 hover:bg-black/80 group-hover:opacity-100"
-          >
+          <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white opacity-0 transition-opacity duration-300 hover:bg-black/80 group-hover:opacity-100">
             <ChevronRight size={18} />
           </button>
         )}
@@ -89,11 +86,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
               <button
                 key={index}
                 onClick={() => setCurrent(index)}
-                className={`h-2 rounded-full transition-all ${
-                  current === index
-                    ? "w-5 bg-white"
-                    : "w-2 bg-white/40 hover:bg-white/70"
-                }`}
+                className={`h-2 rounded-full transition-all ${current === index ? "w-5 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
               />
             ))}
           </div>
@@ -102,15 +95,9 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
 
       {/* Modale */}
       {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6"
-          onClick={() => setIsOpen(false)}
-        >
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6" onClick={() => setIsOpen(false)}>
           {/* Fermer */}
-          <button
-            onClick={() => setIsOpen(false)}
-            className="absolute right-6 top-6 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
-          >
+          <button onClick={() => setIsOpen(false)} className="absolute right-6 top-6 rounded-full bg-black/60 p-2 text-white hover:bg-black/80">
             <X size={24} />
           </button>
 
@@ -130,7 +117,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images }) => {
           {/* Image */}
           <img
             src={images[current]}
-            alt={`Capture ${current + 1}`}
+            alt={`${t.carousel.captureAlt} ${current + 1}`}
             onClick={(e) => e.stopPropagation()}
             className="max-h-[70vh] max-w-[70vw] rounded-lg shadow-2xl border border-white/20"
           />

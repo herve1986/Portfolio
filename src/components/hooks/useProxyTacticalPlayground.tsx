@@ -1,7 +1,10 @@
 import { API_URL } from '../config/api';
 import type { ConsoleResponse } from '../playground/ResponseConsole';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const useProxyTacticalPlayground = () => {
+  const { t } = useLanguage();
+
   const getArmies = async (): Promise<ConsoleResponse> => {
     const start = performance.now();
 
@@ -14,7 +17,7 @@ export const useProxyTacticalPlayground = () => {
         return {
           status: response.status,
           time: `${Math.round(end - start)}ms`,
-          message: 'Impossible de récupérer les armées.',
+          message: t.proxyTacticalPlayground.armiesFetchError,
           content: data,
         };
       }
@@ -26,7 +29,7 @@ export const useProxyTacticalPlayground = () => {
       return {
         status: response.status,
         time: `${Math.round(end - start)}ms`,
-        message: 'Armées Warhammer 40,000 récupérées avec succès.',
+        message: t.proxyTacticalPlayground.armiesFetchSuccess,
         content: armies40k,
       };
     } catch {
@@ -35,7 +38,7 @@ export const useProxyTacticalPlayground = () => {
       return {
         status: 500,
         time: `${Math.round(end - start)}ms`,
-        message: 'Impossible de contacter le serveur.',
+        message: t.proxyTacticalPlayground.serverUnavailable,
         content: {
           error: 'Network Error',
         },
@@ -55,7 +58,7 @@ export const useProxyTacticalPlayground = () => {
         return {
           status: response.status,
           time: `${Math.round(end - start)}ms`,
-          message: 'Impossible de récupérer les univers.',
+          message: t.proxyTacticalPlayground.universesFetchError,
           content: data,
         };
       }
@@ -63,7 +66,7 @@ export const useProxyTacticalPlayground = () => {
       return {
         status: response.status,
         time: `${Math.round(end - start)}ms`,
-        message: 'Univers récupérés avec succès.',
+        message: t.proxyTacticalPlayground.universesFetchSuccess,
         content: data,
       };
     } catch {
@@ -72,7 +75,7 @@ export const useProxyTacticalPlayground = () => {
       return {
         status: 500,
         time: `${Math.round(end - start)}ms`,
-        message: 'Impossible de contacter le serveur.',
+        message: t.proxyTacticalPlayground.serverUnavailable,
         content: {
           error: 'Network Error',
         },
