@@ -60,7 +60,7 @@ export const Square: React.FC = () => {
               strokeLinejoin="round"
               className="lucide lucide-arrow-down w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5"
               aria-hidden="true"
-            >
+            > 
               <path d="M12 5v14" />
               <path d="m19 12-7 7-7-7" />
             </svg>
