@@ -9,6 +9,10 @@ export const useProxyTacticalPlayground = () => {
     const start = performance.now();
 
     try {
+console.log("API_URL:", API_URL);
+console.log("URL finale:", `${API_URL}/api/Armies`);
+
+
       const response = await fetch(`${API_URL}/api/Armies`);
       const data = await response.json();
       const end = performance.now();
