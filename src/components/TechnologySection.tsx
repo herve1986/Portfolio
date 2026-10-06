@@ -8,7 +8,7 @@ export const StackSection: React.FC = () => {
     {
       num: '01',
       title: t.stackSection.categories.languages,
-      items: ['C#', 'PHP', 'Java'],
+      items: ['C# (Entity Framework, ASP.NET)', 'Java (Spring)', 'PHP'],
     },
     {
       num: '02',
