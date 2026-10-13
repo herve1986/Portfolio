@@ -38,7 +38,7 @@ export const Square: React.FC = () => {
 
       <div>
         <a
-          href="/cv.pdf"
+          href="/CV_Herve_Vandendrisse.pdf"
           download="Hervé-Vandendrisse-cv.pdf"
           data-testid="download-cv"
           data-cursor="hover"
