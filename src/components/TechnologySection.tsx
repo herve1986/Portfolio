@@ -13,7 +13,7 @@ export const StackSection: React.FC = () => {
     {
       num: '02',
       title: t.stackSection.categories.databases,
-      items: ['PostgreSQL', 'SQL Server'],
+      items: ['PostgreSQL', 'SQL Server', 'MySql'],
     },
     {
       num: '03',
