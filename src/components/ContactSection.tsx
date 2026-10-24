@@ -133,7 +133,7 @@ export const ContactSection: React.FC = () => {
                       name: e.target.value,
                     })
                   }
-                  placeholder="John Doe"
+                  placeholder={t.contact.placeholders.name}
                   required
                   className="w-full bg-transparent text-xl sm:text-2xl font-grotesk text-white placeholder-zinc-600 py-3 border-b border-white/20 focus:border-white focus:outline-none transition-colors"
                 />

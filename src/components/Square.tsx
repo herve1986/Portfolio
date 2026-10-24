@@ -15,17 +15,17 @@ export const Square: React.FC = () => {
           </span>
         </div>
 
-        {/* Java */}
+        {/* React */}
         <div className="group flex items-center justify-center border-b border-white/30 transition-colors duration-500 hover:bg-white/[0.03]">
           <span className="font-mono font-bold text-2xl sm:text-3xl text-white/85 transition-all duration-500 group-hover:text-white group-hover:scale-110">
-            Java
+            React
           </span>
         </div>
 
-        {/* PHP */}
+        {/* Java */}
         <div className="group flex items-center justify-center transition-colors duration-500 hover:bg-white/[0.03]">
           <span className="font-mono font-bold text-lg sm:text-1xl text-white/85 transition-all duration-500 group-hover:text-white group-hover:scale-110">
-            PHP
+            Java
           </span>
         </div>
       </div>

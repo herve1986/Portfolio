@@ -67,52 +67,24 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 flex items-center justify-between">
-        {/* Brand Logo */}
-        <button
-          onClick={() =>
-            window.scrollTo({
-              top: 0,
-              behavior: 'smooth',
-            })
-          }
-          className="flex items-center gap-2.5 group cursor-pointer text-left focus:outline-none"
-        >
-          <span className="font-syne font-extrabold text-2xl tracking-widest text-white uppercase group-hover:opacity-90">
-            <span className="text-white">HV.Dev</span>
-          </span>
-        </button>
+        
+        {/* Brand + Language Switch */}
+        <div className="flex items-center gap-6">
+          <button
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: 'smooth',
+              })
+            }
+            className="flex items-center gap-2.5 group cursor-pointer text-left focus:outline-none"
+          >
+            <span className="font-syne font-extrabold text-2xl tracking-widest text-white uppercase group-hover:opacity-90">
+              <span className="text-white">HV.Dev</span>
+            </span>
+          </button>
 
-        {/* Navigation + Language */}
-        <div className="hidden md:flex items-center">
-          {/* Navigation Items */}
-          <nav className="flex items-center gap-8 font-mono text-[12px] tracking-widest">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`flex items-center gap-1.5 transition-colors duration-200 cursor-pointer focus:outline-none ${
-                    isActive
-                      ? 'text-white font-medium'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  <span className="text-zinc-500 text-[11px]">
-                    {item.num}
-                  </span>
-
-                  <span className="uppercase">
-                    {item.label}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Language Switch */}
-          <div className="ml-8 flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase">
+          <div className="flex items-center gap-2 font-mono text-[13px] tracking-widest uppercase">
             <button
               onClick={() => setLanguage('fr')}
               className={`cursor-pointer transition-colors duration-200 ${
@@ -139,6 +111,38 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               ENG
             </button>
           </div>
+        </div>
+        
+        {/* Navigation + Language */}
+        <div className="hidden md:flex items-center">
+          {/* Navigation Items */}
+          <nav className="flex items-center gap-8 font-mono text-[13px] tracking-widest">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`flex items-center gap-1.5 transition-colors duration-200 cursor-pointer focus:outline-none ${
+                    isActive
+                      ? 'text-white font-medium'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <span className="text-zinc-500 text-[11px]">
+                    {item.num}
+                  </span>
+
+                  <span className="uppercase">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          
         </div>
       </div>
     </header>

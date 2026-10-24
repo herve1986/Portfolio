@@ -10,7 +10,7 @@ const fr = {
     about: {
         sectionTitle: 'À propos',
         roleDescription:
-        'Développeur backend spécialisé dans la conception de systèmes fiables, performants et évolutifs.',
+        "Développeur full stack spécialisé dans la création d'expériences web fluides et de systèmes fiables et évolutifs.",
 
         points: [
         {
@@ -19,7 +19,7 @@ const fr = {
         },
         {
             title: 'Mon approche',
-            desc: "Je conçois des architectures backend robustes, maintenables et capables d’évoluer avec les besoins du projet. Je privilégie des API claires, une bonne séparation des responsabilités, une gestion fiable des données et une attention particulière portée aux performances, à la sécurité et à l’observabilité.",
+            desc: "Je conçois et développe des applications web complètes, en accordant autant d’importance à l’expérience utilisateur qu’à la solidité de l’architecture. Je privilégie des interfaces intuitives, un code maintenable, des API claires et une gestion fiable des données. De la conception frontend à l’architecture backend, je veille aux performances, à la sécurité, à la qualité du code et à la capacité des applications à évoluer avec les besoins du projet.",
         },
         {
             title: 'Mes objectifs',
@@ -32,7 +32,7 @@ const fr = {
         sectionTitle: 'Contact',
 
         intro:
-            'Un système à faire évoluer, une architecture backend à renforcer ou un projet à construire ? Écrivez-moi directement.',
+            'Une application à concevoir, une interface à développer ou une architecture à faire évoluer ? Écrivez-moi directement.',
 
         successTitle: 'Message envoyé',
 
@@ -45,7 +45,8 @@ const fr = {
         },
 
         placeholders: {
-            email: 'Votre_Email@example.com',
+            name: 'Votre nom',
+            email: 'Votre_Email@exemple.com',
             message: 'Dites-moi en détail...',
         },
 
@@ -54,10 +55,10 @@ const fr = {
     },
 
     hero: {
-        role: 'Backend développeur', 
-        titleTop: 'Backend',
+        role: 'Full stack développeur', 
+        titleTop: 'Full stack',
         titleBottom: 'Développeur',
-        description: 'Je conçois les systèmes que vous ne voyez jamais, mais dont vous dépendez en permanence.',
+        description: 'Je développe ce que vous voyez. Je maîtrise ce qui le fait fonctionner.',
     },
 
     square: {
@@ -187,7 +188,7 @@ const fr = {
     stackSection: {
     sectionTitle: 'Technologies',
     categories: {
-        languages: 'Langages',
+        languages: 'Langages et framework',
         databases: 'Bases de données',
         infrastructure: 'Infrastructure',
         tools: 'Outils',

@@ -10,7 +10,7 @@ const eng = {
   about: {
     sectionTitle: 'About',
     roleDescription:
-      'Backend developer specializing in the design of reliable, high-performance and scalable systems.',
+      'Full stack developer specializing in creating seamless web experiences and reliable, scalable systems.',
 
     points: [
       {
@@ -19,7 +19,7 @@ const eng = {
       },
       {
         title: 'My approach',
-        desc: 'I design robust, maintainable backend architectures that can evolve with project requirements. I focus on clear APIs, strong separation of responsibilities, reliable data management, and careful attention to performance, security and observability.',
+        desc: 'I design and develop end-to-end web applications, placing equal emphasis on the user experience and the robustness of the architecture. I prioritize intuitive interfaces, maintainable code, clear APIs, and reliable data management. From front-end design to back-end architecture, I ensure performance, security, code quality, and the applications’ ability to scale with the project’s needs.',
       },
       {
         title: 'My goals',
@@ -32,7 +32,7 @@ const eng = {
     sectionTitle: 'Contact',
 
     intro:
-        'A system to scale, a backend architecture to strengthen, or a project to build? Feel free to reach out directly.',
+        'Need to design an app, develop an interface, or upgrade an architecture? Email me directly.',
 
     successTitle: 'Message sent',
 
@@ -45,6 +45,7 @@ const eng = {
     },
 
     placeholders: {
+        name: 'Your name',
         email: 'Your_Email@example.com',
         message: 'Tell me more about it...',
     },
@@ -54,10 +55,10 @@ const eng = {
     },
 
     hero: {
-        role: 'Backend developer',
-        titleTop: 'Backend',
+        role: 'Full stack developer',
+        titleTop: 'Full stack',
         titleBottom: 'Developer',
-        description: 'I design the systems you never see, but rely on every day.',
+        description: 'I develop what you see. I understand how it works.',
     },
 
     square: {
