@@ -173,7 +173,7 @@ const eng = {
     console: 'Console',
     status: 'Status',
     time: 'Time',
-    loading: '// Loading data...',
+    loading: '// Loading data while waking up the Vercel server...',
     waiting: '// Waiting for a request...',
     },
 

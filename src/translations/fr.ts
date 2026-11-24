@@ -174,7 +174,7 @@ const fr = {
     console: 'Console',
     status: 'Statut',
     time: 'Temps',
-    loading: '// Chargement des données...',
+    loading: '// Chargement des données et réveil du serveur Vercel...',
     waiting: "// En attente d'une requête...",
     },
 
