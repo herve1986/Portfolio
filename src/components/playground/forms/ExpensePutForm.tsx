@@ -1,4 +1,3 @@
-import type { Expense } from '../../../data/mocks/mockNoteDeFrais';
 import { useLanguage } from '../../../context/LanguageContext';
 
 type ExpensePutFormProps = {

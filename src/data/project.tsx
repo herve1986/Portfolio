@@ -194,6 +194,101 @@ export const projects: Project[] = [
     num: '003',
 
     title: {
+      fr: 'Bumblebees',
+      en: 'Bumblebees',
+    },
+
+    subtitle: {
+      fr: "Site vitrine pour un groupe de rock — 2026",
+      en: 'Showcase website for a rock band — 2026',
+    },
+
+    seed: 3,
+
+    description: {
+      fr: "Site vitrine présentant un groupe de rock, son univers musical, ses actualités et ses prochaines dates de concert.",
+      en: 'A showcase website featuring a rock band, its musical style, the latest news and upcoming concert dates.',
+    },
+
+    tech: ['Python', 'FastAPI', 'React', 'SqlLite'],
+
+    images: [
+      'images/Bumblebees01.png',
+      'images/Bumblebees02.png',
+      'images/Bumblebees03.png',
+    ],
+
+    playground: {
+      endpoints: [
+        {
+          method: 'GET',
+          path: '/groups/',
+          label: {
+            fr: 'Récupérer les groupes musicaux',
+            en: 'Retrieve music groups',
+          },
+        },
+        {
+          method: 'GET',
+          path: '/concerts/',
+          label: {
+            fr: 'Récupérer les concerts',
+            en: 'Retrieve concerts',
+          },
+        },
+      ],
+
+      schema: [
+        {
+          name: 'GROUPS',
+          fields: [
+            {
+              name: 'id',
+              type: 'int',
+              primary: true,
+            },
+            {
+              name: 'name',
+              type: 'varchar',
+            },
+          ],
+        },
+        {
+          name: 'MUSICS',
+          fields: [
+            {
+              name: 'id',
+              type: 'int',
+              primary: true,
+            },
+            {
+              name: 'title',
+              type: 'varchar',
+            },
+            {
+              name: 'group_id',
+              type: 'int',
+            },
+          ],
+        },
+      ],
+
+      relations: [
+        {
+          fromTable: 'GROUPS',
+          fromField: 'id',
+          toTable: 'MUSICS',
+          toField: 'group_id',
+          type: 'one-to-many',
+        },
+      ],
+    },
+  },
+
+  {
+    num: '004',
+
+    title: {
       fr: 'Warhammer Proxy Tactical',
       en: 'Warhammer Proxy Tactical',
     },
@@ -203,7 +298,7 @@ export const projects: Project[] = [
       en: '3D PRINTING FILE MANAGEMENT APPLICATION — 2026',
     },
 
-    seed: 3,
+    seed: 4,
 
     description: {
       fr: "Application de gestion des fichiers d'impression 3D pour les figurines des jeux Warhammer.",

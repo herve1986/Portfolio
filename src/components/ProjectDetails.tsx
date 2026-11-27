@@ -1,16 +1,23 @@
-import React, { useEffect, useState } from 'react';
+
+import React, { useState } from 'react';
 import { Circle, Play } from 'lucide-react';
+
 import type { PlaygroundData } from '../types/project';
+
 import { EndpointList } from './playground/EndpointList';
 import { ResponseConsole } from './playground/ResponseConsole';
 import type { ConsoleResponse } from './playground/ResponseConsole';
 import { SchemaPanel } from './playground/SchemaPanel';
+
 import { HubPostForm } from './playground/forms/HubPostForm';
 import { HubGetForm } from './playground/forms/HubGetForm';
 import { ExpensePutForm } from './playground/forms/ExpensePutForm';
+
 import { useHubPlayground } from './hooks/useHubPlayground';
 import { useExpensePlayground } from './hooks/useExpensePlayground';
 import { useProxyTacticalPlayground } from './hooks/useProxyTacticalPlayground';
+import { useBumblebeesPlayground } from './hooks/useBumblebeesPlayground';
+
 import { useLanguage } from '../context/LanguageContext';
 
 type ProjectDetailsProps = {
@@ -47,6 +54,10 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   // PROXY TACTICAL
   const { getArmies, getUniverses } = useProxyTacticalPlayground();
 
+  // BUMBLEBEES
+  const { getGroups, getConcerts } = useBumblebeesPlayground();
+
+  // LOADING
   const [loading, setLoading] = useState(false);
 
   // CONSOLE
@@ -60,12 +71,16 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   };
 
   const handleRunRequest = async () => {
+    if (!selectedEndpoint) return;
+
     // HUB - POST
     if (
       selectedEndpoint.method === 'POST' &&
       selectedEndpoint.path === '/api/hub/applications'
     ) {
-      setConsoleResponse(createApplication(nom, categorie));
+      setConsoleResponse(
+        await createApplication(nom, categorie)
+      );
       return;
     }
 
@@ -74,7 +89,9 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.method === 'GET' &&
       selectedEndpoint.path === '/api/hub/{applicationId}'
     ) {
-      setConsoleResponse(getApplicationById(applicationId));
+      setConsoleResponse(
+        await getApplicationById(applicationId)
+      );
       return;
     }
 
@@ -83,7 +100,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.method === 'GET' &&
       selectedEndpoint.path === '/api/expenses'
     ) {
-      setConsoleResponse(getExpenses());
+      setConsoleResponse(await getExpenses());
       return;
     }
 
@@ -93,7 +110,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.path === '/api/expenses/{expenseId}'
     ) {
       setConsoleResponse(
-        updateExpense({
+        await updateExpense({
           expenseId,
           libelle: expenseLibelle,
           montant: expenseMontant,
@@ -101,7 +118,6 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
           statut: expenseStatut,
         })
       );
-
       return;
     }
 
@@ -141,6 +157,42 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       return;
     }
 
+    // BUMBLEBEES - GET GROUPS WITH MUSICS
+    if (
+      selectedEndpoint.method === 'GET' &&
+      selectedEndpoint.path === '/groups/'
+    ) {
+      setLoading(true);
+      setConsoleResponse(null);
+
+      try {
+        const response = await getGroups();
+        setConsoleResponse(response);
+      } finally {
+        setLoading(false);
+      }
+
+      return;
+    }
+
+    // BUMBLEBEES - GET CONCERTS
+    if (
+      selectedEndpoint.method === 'GET' &&
+      selectedEndpoint.path === '/concerts/'
+    ) {
+      setLoading(true);
+      setConsoleResponse(null);
+
+      try {
+        const response = await getConcerts();
+        setConsoleResponse(response);
+      } finally {
+        setLoading(false);
+      }
+
+      return;
+    }
+
     // FALLBACK
     setConsoleResponse({
       status: 400,
@@ -172,7 +224,10 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       selectedEndpoint.path === '/api/expenses/{expenseId}' &&
       expenseId
     ) {
-      return selectedEndpoint.path.replace('{expenseId}', expenseId);
+      return selectedEndpoint.path.replace(
+        '{expenseId}',
+        expenseId
+      );
     }
 
     return selectedEndpoint.path;
@@ -180,6 +235,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
 
   return (
     <div className="mt-10 w-full border border-white/20 bg-black/40 text-zinc-300">
+
       {/* TOP BAR */}
       <div className="flex items-center justify-between border-b border-white/20 px-6 py-4">
         <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
@@ -197,8 +253,10 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12">
+
         {/* LEFT */}
         <div className="border-b border-white/20 p-7 lg:col-span-5 lg:border-b-0 lg:border-r lg:border-white/20">
+
           <EndpointList
             endpoints={playground.endpoints}
             selectedEndpointIndex={selectedEndpointIndex}
@@ -218,8 +276,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
 
           {/* HUB GET */}
           {selectedEndpoint.method === 'GET' &&
-            selectedEndpoint.path ===
-              '/api/hub/{applicationId}' && (
+            selectedEndpoint.path === '/api/hub/{applicationId}' && (
               <HubGetForm
                 applicationId={applicationId}
                 onApplicationIdChange={setApplicationId}
@@ -242,8 +299,7 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
 
           {/* NOTE DE FRAIS PUT */}
           {selectedEndpoint.method === 'PUT' &&
-            selectedEndpoint.path ===
-              '/api/expenses/{expenseId}' && (
+            selectedEndpoint.path === '/api/expenses/{expenseId}' && (
               <ExpensePutForm
                 expenseId={expenseId}
                 expenseLibelle={expenseLibelle}
@@ -282,6 +338,34 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
 
                 <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
                   {t.projectDetails.universesDescription}
+                </p>
+              </div>
+            )}
+
+          {/* BUMBLEBEES GET GROUPS */}
+          {selectedEndpoint.method === 'GET' &&
+            selectedEndpoint.path === '/groups/' && (
+              <div className="mt-7">
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
+                  {t.projectDetails.noParameterRequired}
+                </p>
+
+                <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
+                  {t.projectDetails.groupsDescription}
+                </p>
+              </div>
+            )}
+
+          {/* BUMBLEBEES GET CONCERTS */}
+          {selectedEndpoint.method === 'GET' &&
+            selectedEndpoint.path === '/concerts/' && (
+              <div className="mt-7">
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
+                  {t.projectDetails.noParameterRequired}
+                </p>
+
+                <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-600">
+                  {t.projectDetails.concertsDescription}
                 </p>
               </div>
             )}

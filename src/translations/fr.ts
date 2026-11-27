@@ -1,3 +1,4 @@
+
 const fr = {
     navbar: {
         about: 'À propos',
@@ -10,32 +11,29 @@ const fr = {
     about: {
         sectionTitle: 'À propos',
         roleDescription:
-        "Développeur full stack spécialisé dans la création d'expériences web fluides et de systèmes fiables et évolutifs.",
+            "Développeur full stack spécialisé dans la création d'expériences web fluides et de systèmes fiables et évolutifs.",
 
         points: [
-        {
-            title: 'Mon parcours',
-            desc: "Je suis un développeur passionné par la création d'expériences numériques modernes, performantes et accessibles. Mon parcours m'a permis de travailler sur différents types de projets et de développer une approche technique.",
-        },
-        {
-            title: 'Mon approche',
-            desc: "Je conçois et développe des applications web complètes, en accordant autant d’importance à l’expérience utilisateur qu’à la solidité de l’architecture. Je privilégie des interfaces intuitives, un code maintenable, des API claires et une gestion fiable des données. De la conception frontend à l’architecture backend, je veille aux performances, à la sécurité, à la qualité du code et à la capacité des applications à évoluer avec les besoins du projet.",
-        },
-        {
-            title: 'Mes objectifs',
-            desc: "Je souhaite continuer à développer mes compétences, découvrir de nouvelles technologies et participer à des projets ambitieux. Mon objectif est de créer des produits utiles qui combinent performance et fiabilité.",
-        },
+            {
+                title: 'Mon parcours',
+                desc: "Je suis un développeur passionné par la création d'expériences numériques modernes, performantes et accessibles. Mon parcours m'a permis de travailler sur différents types de projets et de développer une approche technique.",
+            },
+            {
+                title: 'Mon approche',
+                desc: "Je conçois et développe des applications web complètes, en accordant autant d’importance à l’expérience utilisateur qu’à la solidité de l’architecture. Je privilégie des interfaces intuitives, un code maintenable, des API claires et une gestion fiable des données. De la conception frontend à l’architecture backend, je veille aux performances, à la sécurité, à la qualité du code et à la capacité des applications à évoluer avec les besoins du projet.",
+            },
+            {
+                title: 'Mes objectifs',
+                desc: "Je souhaite continuer à développer mes compétences, découvrir de nouvelles technologies et participer à des projets ambitieux. Mon objectif est de créer des produits utiles qui combinent performance et fiabilité.",
+            },
         ],
     },
 
-  contact: {
+    contact: {
         sectionTitle: 'Contact',
-
         intro:
             'Une application à concevoir, une interface à développer ou une architecture à faire évoluer ? Écrivez-moi directement.',
-
         successTitle: 'Message envoyé',
-
         sendAnother: 'Envoyer un autre message',
 
         fields: {
@@ -55,7 +53,7 @@ const fr = {
     },
 
     hero: {
-        role: 'Full stack développeur', 
+        role: 'Full stack développeur',
         titleTop: 'Full stack',
         titleBottom: 'Développeur',
         description: 'Je développe ce que vous voyez. Je maîtrise ce qui le fait fonctionner.',
@@ -65,7 +63,7 @@ const fr = {
         available: 'Disponible pour vos projets',
         downloadCv: 'Télécharger CV',
     },
-    
+
     carousel: {
         noImage: 'Aucune image disponible',
         captureAlt: 'Capture',
@@ -74,9 +72,15 @@ const fr = {
     projectDetails: {
         playground: 'Playground',
         noParameterRequired: 'Aucun paramètre requis',
+
         expensesDescription: 'Cette requête retourne toutes les notes de frais.',
+
         armiesDescription: "Cette requête récupère les armées Warhammer 40,000 depuis l'API Proxy Tactical.",
         universesDescription: "Cette requête récupère la liste des univers depuis l'API Proxy Tactical.",
+
+        groupsDescription: "Cette requête récupère les groupes depuis l'API Bumblebees.",
+        concertsDescription: "Cette requête récupère la liste des concerts depuis l'API Bumblebees.",
+
         loading: 'Chargement...',
         runRequest: 'Run request',
         endpointNotSimulated: 'Endpoint non simulé.',
@@ -136,6 +140,14 @@ const fr = {
         serverUnavailable: 'Impossible de contacter le serveur.',
     },
 
+    bumblebeesPlayground: {
+        groupsFetchError: 'Impossible de récupérer les groupes..',
+        groupsFetchSuccess: 'Groupes récupérés avec succès.',
+        concertsFetchError: 'Impossible de récupérer les concerts.',
+        concertsFetchSuccess: 'Concerts récupérés avec succès.',
+        serverUnavailable: 'Impossible de contacter le serveur.',
+    },
+
     expensePutForm: {
         requestBody: 'Request body',
         expenseId: 'Expense ID',
@@ -171,59 +183,57 @@ const fr = {
     },
 
     responseConsole: {
-    console: 'Console',
-    status: 'Statut',
-    time: 'Temps',
-    loading: '// Chargement des données et réveil du serveur Vercel...',
-    waiting: "// En attente d'une requête...",
+        console: 'Console',
+        status: 'Statut',
+        time: 'Temps',
+        loading: '// Chargement des données et réveil du serveur Vercel...',
+        waiting: "// En attente d'une requête...",
     },
 
     workSection: {
-    sectionTitle: 'Projets',
-    hide: 'Masquer',
-    testApi: "Tester l’API",
-    playgroundSoon: 'Playground bientôt disponible pour',
+        sectionTitle: 'Projets',
+        hide: 'Masquer',
+        testApi: "Tester l’API",
+        playgroundSoon: 'Playground bientôt disponible pour',
     },
 
     stackSection: {
-    sectionTitle: 'Technologies',
-    categories: {
-        languages: 'Langages et framework',
-        databases: 'Bases de données',
-        infrastructure: 'Infrastructure',
-        tools: 'Outils',
-    },
+        sectionTitle: 'Technologies',
+        categories: {
+            languages: 'Langages et framework',
+            databases: 'Bases de données',
+            infrastructure: 'Infrastructure',
+            tools: 'Outils',
+        },
     },
 
     trajectorySection: {
-    sectionTitle: 'Parcours',
+        sectionTitle: 'Parcours',
 
-    items: [
-        {
-        period: '2025 — 2026',
-        role: 'Stage développeur backend junior',
-        company: 'SWCS',
-        description:
-            "Développement d'applications pour les besoins internes de l'entreprise, en utilisant des technologies modernes et en suivant les meilleures pratiques de développement.",
-        },
-        {
-        period: '2024 — 2025',
-        role: 'Stage développeur backend junior',
-        company: 'Wall Industries',
-        description:
-            "Développement d'applications backend pour la gestion des données internes.",
-        },
-        {
-        period: '2024 — 2026',
-        role: 'Étudiant développeur',
-        company: 'IFAPME',
-        description:
-            'Études en développement web backend, avec un accent sur les technologies modernes et les meilleures pratiques de développement.',
-        },
-    ],
+        items: [
+            {
+                period: '2025 — 2026',
+                role: 'Stage développeur backend junior',
+                company: 'SWCS',
+                description:
+                    "Développement d'applications pour les besoins internes de l'entreprise, en utilisant des technologies modernes et en suivant les meilleures pratiques de développement.",
+            },
+            {
+                period: '2024 — 2025',
+                role: 'Stage développeur backend junior',
+                company: 'Wall Industries',
+                description:
+                    "Développement d'applications backend pour la gestion des données internes.",
+            },
+            {
+                period: '2024 — 2026',
+                role: 'Étudiant développeur',
+                company: 'IFAPME',
+                description:
+                    'Études en développement web backend, avec un accent sur les technologies modernes et les meilleures pratiques de développement.',
+            },
+        ],
     },
-
-
 };
 
 export default fr;
