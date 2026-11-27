@@ -38,7 +38,7 @@ export const Square: React.FC = () => {
     };
   }, []);
 
-  const topLanguage = showNext ? 'Python' : 'React';
+  const topLanguage = showNext ? 'React' : 'Python';
   const bottomLanguage = showNext ? 'PHP' : 'Java';
 
   return (
