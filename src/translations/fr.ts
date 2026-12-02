@@ -212,21 +212,21 @@ const fr = {
 
         items: [
             {
-                period: '2024 — 2026',
+                period: '2025 — 2026',
                 role: 'Développeur backend',
                 company: 'SWCS',
                 description:
                     "Développement d'applications pour les besoins internes de l'entreprise, en utilisant des technologies modernes et en suivant les meilleures pratiques de développement.",
             },
             {
-                period: '2023 — 2024',
+                period: '2024 — 2025',
                 role: 'Stage développeur backend',
                 company: 'WallIndustries',
                 description:
                     "Développement d'applications backend pour la gestion des données internes.",
             },
             {
-                period: '2022 — 2024',
+                period: '2023 — 2024',
                 role: 'Étudiant développeur',
                 company: 'IFAPME',
                 description:
