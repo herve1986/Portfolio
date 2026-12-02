@@ -214,25 +214,25 @@ const eng = {
 
         items: [
             {
-                period: '2025 — 2026',
-                role: 'Junior Backend Developer Intern',
+                period: '2024 — 2026',
+                role: 'Backend Developer',
                 company: 'SWCS',
                 description:
                     'Development of applications for internal company needs, using modern technologies and following development best practices.',
             },
             {
-                period: '2024 — 2025',
-                role: 'Junior Backend Developer Intern',
-                company: 'Wall Industries',
+                period: '2023 — 2024',
+                role: 'Backend Developer Intern',
+                company: 'WallIndustries',
                 description:
                     'Development of backend applications for internal data management.',
             },
             {
-                period: '2024 — 2026',
+                period: '2022 — 2024',
                 role: 'Developer Student',
                 company: 'IFAPME',
                 description:
-                    'Backend web development studies with a focus on modern technologies and development best practices.',
+                    'Web development studies with a focus on modern technologies and development best practices.',
             },
         ],
     },
