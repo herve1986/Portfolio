@@ -92,17 +92,54 @@ export const Square: React.FC = () => {
       </div>
 
       {/* Téléchargement CV */}
-      <div>
+      <div className="w-full">
         <a
           href="/CV_Herve_Vandendrisse.pdf"
           download="Hervé-Vandendrisse-cv.pdf"
-          data-testid="download-cv"
           data-cursor="hover"
-          className="group relative inline-flex items-center gap-3 border border-white px-6 py-3 font-mono-tech text-[10px] tracking-[0.25em] uppercase overflow-hidden"
+          className="group relative inline-flex w-full items-center justify-between border border-white px-6 py-3 font-mono-tech text-[10px] tracking-[0.25em] uppercase overflow-hidden"
           style={{ opacity: 1, transform: 'none' }}
         >
           <span className="relative z-10 flex items-center gap-3 text-white group-hover:text-black transition-colors duration-300">
             {t.square.downloadCv}
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+
+            <span className="text-zinc-500 group-hover:text-zinc-700 transition-colors">
+              .PDF
+            </span>
+          </span>
+
+          <span className="absolute inset-0 bg-white scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-400 ease-out" />
+        </a>
+      </div>
+
+      {/* Téléchargement Lettre de recommandation */}
+      <div className="w-full">
+        <a
+          href="/Lettre_de_recommandation.pdf"
+          download="Lettre_de_recommandation.pdf"
+          data-cursor="hover"
+          className="group relative inline-flex w-full items-center justify-between border border-white px-6 py-3 mt-3 font-mono-tech text-[10px] tracking-[0.25em] uppercase overflow-hidden"
+          style={{ opacity: 1, transform: 'none' }}
+        >
+          <span className="relative z-10 flex items-center gap-3 text-white group-hover:text-black transition-colors duration-300">
+            {t.square.downloadRecommendationLetter}
 
             <svg
               xmlns="http://www.w3.org/2000/svg"

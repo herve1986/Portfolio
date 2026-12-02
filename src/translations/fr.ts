@@ -62,6 +62,7 @@ const fr = {
     square: {
         available: 'Disponible pour vos projets',
         downloadCv: 'Télécharger CV',
+        downloadRecommendationLetter: 'Lettre de recommandation',
     },
 
     carousel: {

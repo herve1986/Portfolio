@@ -64,6 +64,7 @@ const eng = {
     square: {
         available: 'Available for your projects',
         downloadCv: 'Download CV',
+        downloadRecommendationLetter: 'Recommendation Letter',
     },
 
     carousel: {
