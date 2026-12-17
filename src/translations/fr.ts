@@ -227,7 +227,7 @@ const fr = {
                     "Développement d'applications backend pour la gestion des données internes.",
             },
             {
-                period: '2023 — 2024',
+                period: '2024 — 2026',
                 role: 'Étudiant développeur',
                 company: 'IFAPME',
                 description:
