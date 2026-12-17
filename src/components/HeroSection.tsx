@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Square } from './Square';
 import { useLanguage } from '../context/LanguageContext';
+import { API_URL, BUMBLEBEES_API_URL } from './config/api';
+
+const wakeServer = async () => {
+  try {
+    await Promise.allSettled([
+      await fetch(`${API_URL}/api/Universes`),
+      await fetch(`${BUMBLEBEES_API_URL}/concerts/`)
+    ]);
+  }
+  catch (error) {
+    console.error('Error waking server:', error);
+  }
+};
 
 export const HeroSection: React.FC = () => {
   const { t } = useLanguage();
+
+  useEffect(() => {
+    wakeServer();
+  }, []);
 
   return (
     <section className="relative min-h-[calc(100vh-80px)] max-w-[1400px] mx-auto px-6 sm:px-10 pt-28 pb-12 flex flex-col">

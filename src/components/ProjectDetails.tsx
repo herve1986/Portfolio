@@ -1,18 +1,13 @@
-
 import React, { useState } from 'react';
 import { Circle, Play } from 'lucide-react';
-
 import type { PlaygroundData } from '../types/project';
-
 import { EndpointList } from './playground/EndpointList';
 import { ResponseConsole } from './playground/ResponseConsole';
 import type { ConsoleResponse } from './playground/ResponseConsole';
 import { SchemaPanel } from './playground/SchemaPanel';
-
 import { HubPostForm } from './playground/forms/HubPostForm';
 import { HubGetForm } from './playground/forms/HubGetForm';
 import { ExpensePutForm } from './playground/forms/ExpensePutForm';
-
 import { useHubPlayground } from './hooks/useHubPlayground';
 import { useExpensePlayground } from './hooks/useExpensePlayground';
 import { useProxyTacticalPlayground } from './hooks/useProxyTacticalPlayground';
